@@ -1,6 +1,6 @@
 # Análisis del entrenamiento — scratch grid
 
-Notas de trabajo (27/11/2026) para entender los resultados de `results/scratch_grid/`. **No es texto para la memoria**: la memoria se redacta sin IA (normas del equipo). Las figuras están en [`figures/`](figures/) y se regeneran con [`scripts/analyse_scratch_grid.py`](../../scripts/analyse_scratch_grid.py). Hay una versión en lenguaje sencillo en [`analisis_sencillo.md`](analisis_sencillo.md).
+Notas de trabajo (27/11/2026) para entender los resultados de `results/scratch_grid/`. **No es texto para la memoria**: la memoria se redacta sin IA (normas del equipo). Las figuras están en [`figures/`](figures/) y se regeneran con [`scripts/analyse_scratch_grid.py`](../../scripts/analyse_scratch_grid.py).
 
 Cada sección tiene un bloque **Teoría** con el resultado conocido que explica lo observado; las referencias están al final.
 
@@ -246,8 +246,8 @@ Como experimento, sí: 3 semillas, misma configuración, métricas medidas igual
 
 | Archivo | Qué es |
 |---|---|
-| [`figures/`](figures/) y su [`README.md`](figures/README.md) | Las 9 figuras y qué muestra cada una |
-| [`analysis/geometry_pair2_s0.csv`](analysis/geometry_pair2_s0.csv) | Métricas de geometría de la última capa (dimensión efectiva, comparación con gaussiana, cortes del MST…) |
+| [`figures/`](figures/) | Las 9 figuras |
+| `analysis/geometry_pair2_s0.csv` | Métricas de geometría de la última capa (dimensión efectiva, comparación con gaussiana, cortes del MST…) |
 | [`runs.csv`](runs.csv), [`summary.csv`](summary.csv) | Resultados por run y por configuración |
 | `runs/<modelo>_s<semilla>/metrics.csv` | Curvas por época de cada run |
 | [`../../scripts/analyse_scratch_grid.py`](../../scripts/analyse_scratch_grid.py) | Script que genera todo lo anterior |
