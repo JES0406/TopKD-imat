@@ -1,0 +1,404 @@
+<title>Revisión de diapositivas TopKD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&display=swap">
+<style>
+/* Layout: sticky summary bar, filter row, responsive grid of slide cards (thumbnail · decision · comments). */
+:root {
+  --bg: #f4f2ed; --surface: #fbfaf7; --ink: #1d2b36; --muted: #63707a; --line: #dcd8cf;
+  --accent: #2a6f97; --accent-soft: #dbe8f0;
+  --keep: #2e7d4f; --keep-soft: #dcefe3; --drop: #b23a2e; --drop-soft: #f5dedb; --maybe: #a86a12; --maybe-soft: #f6e9d2;
+  --o-comun: #5c6b73; --o-ahumada: #2a6f97; --o-mario: #7a4e9e; --o-marcos: #16857a; --o-escobar: #b8452f; --o-pedro: #a0662a;
+  --font: "Fira Sans", "Segoe UI", system-ui, sans-serif; --mono: "Fira Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141b21; --surface: #1c252d; --ink: #e6e9eb; --muted: #9aa6ae; --line: #2f3b45;
+  --accent: #6fb0d6; --accent-soft: #1f3646;
+  --keep: #6cc28f; --keep-soft: #1d3527; --drop: #e5877c; --drop-soft: #3d2320; --maybe: #e0aa55; --maybe-soft: #3a2d17;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141b21; --surface: #1c252d; --ink: #e6e9eb; --muted: #9aa6ae; --line: #2f3b45;
+  --accent: #6fb0d6; --accent-soft: #1f3646;
+  --keep: #6cc28f; --keep-soft: #1d3527; --drop: #e5877c; --drop-soft: #3d2320; --maybe: #e0aa55; --maybe-soft: #3a2d17;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1400px; margin: 0 auto; }
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+header .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 1.25rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.meta { color: var(--muted); font-size: .85rem; }
+.meta a { color: var(--accent); }
+.tally { display: flex; flex-wrap: wrap; gap: 6px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 500; border: 1px solid transparent; }
+.pill.keep { background: var(--keep-soft); color: var(--keep); } .pill.drop { background: var(--drop-soft); color: var(--drop); }
+.pill.maybe { background: var(--maybe-soft); color: var(--maybe); } .pill.none { background: transparent; color: var(--muted); border-color: var(--line); }
+.notice { margin: 12px 0 0; padding: 10px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); font-size: .9rem; }
+.notice[hidden] { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 18px; padding-block: 14px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.group > span { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
+.chip { font: inherit; font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.owner-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+section.block { padding-block: 8px 24px; }
+section.block > h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 500; margin: 8px 0 12px; display: flex; gap: 8px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.card.st-queda { box-shadow: inset 4px 0 0 var(--keep); } .card.st-va { box-shadow: inset 4px 0 0 var(--drop); } .card.st-dudosa { box-shadow: inset 4px 0 0 var(--maybe); }
+.card.st-va .thumb img { opacity: .45; }
+.thumb { display: block; border: 0; padding: 0; background: var(--line); cursor: zoom-in; aspect-ratio: 16 / 9; width: 100%; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.head { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.title { font-weight: 500; font-size: .95rem; min-width: 0; overflow-wrap: anywhere; }
+.page { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.idline { font-family: var(--mono); font-size: .72rem; color: var(--muted); display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere; }
+.tag { font-family: var(--font); font-size: .72rem; color: #fff; padding: 1px 8px; border-radius: 3px; font-weight: 500; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .85rem; padding: 6px 4px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"].queda { background: var(--keep); color: #fff; }
+.seg button[aria-pressed="true"].va { background: var(--drop); color: #fff; }
+.seg button[aria-pressed="true"].dudosa { background: var(--maybe); color: #fff; }
+.seg button:disabled { cursor: default; opacity: .7; }
+.who { font-size: .75rem; color: var(--muted); min-height: 1em; }
+.comments { display: flex; flex-direction: column; gap: 6px; }
+.c { border-top: 1px dashed var(--line); padding-top: 6px; font-size: .88rem; }
+.c .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .75rem; color: var(--muted); }
+.c .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 2px; }
+.c.done .text { text-decoration: line-through; color: var(--muted); }
+.kind { font-size: .7rem; padding: 0 6px; border-radius: 3px; border: 1px solid var(--line); }
+.kind.cambio { color: var(--accent); border-color: var(--accent); } .kind.duda { color: var(--maybe); border-color: var(--maybe); } .kind.ok { color: var(--keep); border-color: var(--keep); }
+.linkbtn { font: inherit; font-size: .75rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+form.add { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: start; }
+form.add select, form.add textarea, form.add button { font: inherit; font-size: .85rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); padding: 5px 8px; }
+form.add textarea { resize: vertical; min-height: 34px; min-width: 0; }
+form.add button { background: var(--ink); color: var(--surface); border-color: var(--ink); cursor: pointer; }
+form.add[hidden] { display: none; }
+.general { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
+.general h3 { margin: 0; font-size: .95rem; font-weight: 500; }
+.empty { color: var(--muted); font-size: .9rem; padding: 12px 0; }
+dialog { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); }
+dialog::backdrop { background: rgb(0 0 0 / .75); }
+dialog img { width: 100%; height: auto; display: block; border-radius: 4px; }
+dialog form { text-align: right; margin-top: 8px; }
+dialog button { font: inherit; background: var(--surface); color: var(--ink); border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.timer { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.timer .top { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+.timer .big { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.timer .big small { font-size: .9rem; font-weight: 400; color: var(--muted); }
+.timer .verdict { font-weight: 500; font-variant-numeric: tabular-nums; }
+.timer .verdict.over { color: var(--drop); } .timer .verdict.ok { color: var(--keep); }
+.track { position: relative; height: 22px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; display: flex; }
+.track .seg-o { height: 100%; min-width: 0; }
+.track .seg-d { height: 100%; background: repeating-linear-gradient(45deg, var(--maybe-soft) 0 6px, transparent 6px 12px); }
+.track .limit { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.scale { position: relative; height: 1em; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.split { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.split div { display: flex; gap: 6px; align-items: center; }
+.split b { font-weight: 500; margin-left: auto; }
+.timer .note { font-size: .78rem; color: var(--muted); }
+.secs { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: box-shadow .15s; } }
+</style>
+
+<script type="application/json" id="deck">__DECK_JSON__</script>
+
+<header class="bar">
+  <div class="wrap">
+    <div>
+      <h1>Revisión del borrador · GI TopKD</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="tally" id="tally" aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice" id="notice" hidden></p>
+  <section class="timer" id="timer" aria-label="Tiempo de la exposición"></section>
+  <div class="filters" role="toolbar" aria-label="Filtros">
+    <div class="group" id="f-section"><span>Parte</span></div>
+    <div class="group" id="f-owner"><span>Encargado</span></div>
+    <div class="group" id="f-state"><span>Estado</span></div>
+  </div>
+  <div class="general" id="general"></div>
+  <div id="blocks"></div>
+</main>
+
+<dialog id="zoom"><img id="zoom-img" alt=""><form method="dialog"><button>Cerrar</button></form></dialog>
+
+<script>
+(() => {
+  const deck = JSON.parse(document.getElementById("deck").textContent);
+  const OWNERS = ["Ahumada", "Mario", "Marcos", "Escobar", "Pedro"];
+  const OWNER_VAR = { "Común": "--o-comun", Ahumada: "--o-ahumada", Mario: "--o-mario", Marcos: "--o-marcos", Escobar: "--o-escobar", Pedro: "--o-pedro" };
+  const STATES = [["queda", "Queda"], ["va", "Se va"], ["dudosa", "Dudosa"]];
+  const KINDS = [["cambio", "Cambio"], ["duda", "Duda"], ["ok", "OK"]];
+  const SECTIONS = [["contenido", "Contenido"], ["portada", "Portadas"], ["despedida", "Despedidas"], ["anexo", "Anexo"]];
+
+  const state = { status: {}, comments: [], me: null, canWrite: true, db: null, user: null, names: {} };
+  const filters = { section: "todas", owner: "todos", estado: "todos" };
+  const pending = {};
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v);
+    }
+    for (const c of kids) if (c != null) n.append(c);
+    return n;
+  };
+  const ownerColor = o => `var(${OWNER_VAR[o] || "--o-comun"})`;
+  const notice = msg => { const p = document.getElementById("notice"); p.textContent = msg || ""; p.hidden = !msg; };
+
+  // ---- header ----
+  const meta = document.getElementById("meta");
+  meta.append(`Versión ${deck.version} · ${deck.date} · commit ${deck.commit} · ${deck.slides.length} diapositivas · `,
+    el("a", { href: deck.pdf, target: "_blank", rel: "noopener", text: "abrir PDF" }));
+
+  // ---- filters ----
+  const mkChips = (id, key, opts) => {
+    const g = document.getElementById(id);
+    for (const [val, label, dot] of opts) {
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": String(filters[key] === val), onclick: () => { filters[key] = val; render(); } });
+      if (dot) b.append(el("span", { class: "owner-dot", style: `background:${dot}` }), " ");
+      b.append(label);
+      b.dataset.val = val; g.append(b);
+    }
+  };
+  mkChips("f-section", "section", [["todas", "Todas"], ...SECTIONS]);
+  mkChips("f-owner", "owner", [["todos", "Todos"], ...OWNERS.map(o => [o, o, ownerColor(o)])]);
+  mkChips("f-state", "estado", [["todos", "Todos"], ["sin", "Sin decidir"], ...STATES]);
+
+  // ---- data ----
+  const estadoOf = id => state.status[id]?.estado || "sin";
+  const commentsOf = id => state.comments.filter(c => c.slide === id).sort((a, b) => (a.at || 0) - (b.at || 0));
+
+  async function refreshNames() {
+    if (!state.user) return;
+    const ids = new Set();
+    for (const c of state.comments) if (c.author) ids.add(c.author);
+    for (const s of Object.values(state.status)) if (s.by) ids.add(s.by);
+    if (!ids.size) return;
+    const ps = await state.user.profiles([...ids]);
+    let changed = false;
+    for (const [id, p] of Object.entries(ps)) { const n = p.isMe ? "tú" : (p.name || "Alguien"); if (state.names[id] !== n) { state.names[id] = n; changed = true; } }
+    if (changed) render();
+  }
+  const nameOf = id => state.names[id] || "Alguien";
+
+  async function setEstado(id, estado) {
+    if (!state.db || !state.canWrite) return;
+    const next = estadoOf(id) === estado ? "sin" : estado;
+    state.status[id] = { estado: next, by: state.me, at: Date.now() };
+    render();
+    const run = async () => {
+      try { await state.db.doc("status/" + id).set({ estado: next, by: state.me, at: Date.now() }); }
+      catch (e) { if (e?.code === "invalid_argument") { state.canWrite = false; notice("Puedes ver la revisión, pero no tienes permiso para marcar ni comentar."); render(); } else notice("No se pudo guardar el estado. Prueba otra vez."); }
+    };
+    pending[id] = (pending[id] || Promise.resolve()).then(run);
+  }
+  async function addComment(slide, tipo, texto) {
+    if (!state.db || !state.canWrite || !texto.trim()) return false;
+    try { await state.db.collection("comments").add({ slide, tipo, texto: texto.trim(), author: state.me, version: deck.version, hecho: false, at: Date.now() }); return true; }
+    catch (e) { notice(e?.code === "invalid_argument" ? "No tienes permiso para comentar." : "No se pudo guardar el comentario."); return false; }
+  }
+  async function toggleDone(c) { try { await state.db.doc("comments/" + c._id).update({ hecho: !c.hecho }); } catch { notice("No se pudo actualizar el comentario."); } }
+  async function removeComment(c) { try { await state.db.doc("comments/" + c._id).delete(); } catch { notice("No se pudo borrar el comentario."); } }
+
+  // ---- render ----
+  const commentView = c => {
+    const row = el("div", { class: "row" },
+      el("span", { class: "kind " + c.tipo, text: (KINDS.find(k => k[0] === c.tipo) || ["", c.tipo])[1] }),
+      el("span", { text: nameOf(c.author) }),
+      c.version && c.version !== deck.version ? el("span", { text: "· " + c.version }) : null,
+      c.hecho ? el("span", { text: "· aplicado" }) : null);
+    if (state.canWrite && state.db) {
+      row.append(el("button", { class: "linkbtn", type: "button", text: c.hecho ? "reabrir" : "marcar aplicado", onclick: () => toggleDone(c) }));
+      if (c.author && c.author === state.me) row.append(el("button", { class: "linkbtn", type: "button", text: "borrar", onclick: () => removeComment(c) }));
+    }
+    return el("div", { class: "c" + (c.hecho ? " done" : "") }, row, el("div", { class: "text", text: c.texto }));
+  };
+  const addForm = slide => {
+    const sel = el("select", { "aria-label": "Tipo de comentario", id: "k-" + slide }, ...KINDS.map(([v, l]) => el("option", { value: v, text: l })));
+    const ta = el("textarea", { rows: "1", placeholder: "Comentario…", "aria-label": "Comentario", id: "t-" + slide });
+    const f = el("form", { class: "add" }, sel, ta, el("button", { type: "submit", text: "Añadir" }));
+    f.hidden = !(state.canWrite && state.db);
+    f.addEventListener("submit", async ev => { ev.preventDefault(); if (await addComment(slide, sel.value, ta.value)) ta.value = ""; });
+    ta.addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) f.requestSubmit(); });
+    return f;
+  };
+  const card = s => {
+    const est = estadoOf(s.id);
+    const st = state.status[s.id];
+    const img = el("img", { src: s.thumb, alt: "Diapositiva " + s.page + ": " + s.title, loading: "lazy" });
+    const thumb = el("button", { class: "thumb", type: "button", "aria-label": "Ampliar " + s.title, onclick: () => { const z = document.getElementById("zoom"); document.getElementById("zoom-img").src = s.thumb_big || s.thumb; z.showModal(); } }, img);
+    const seg = el("div", { class: "seg", role: "group", "aria-label": "Decisión" },
+      ...STATES.map(([v, l]) => el("button", { type: "button", class: v, "aria-pressed": String(est === v), disabled: !(state.canWrite && state.db), onclick: () => setEstado(s.id, v), text: l })));
+    const who = el("div", { class: "who", text: st && st.estado !== "sin" && st.by ? `Marcado por ${nameOf(st.by)}` : "" });
+    const cs = commentsOf(s.id);
+    return el("article", { class: "card st-" + est, id: "s-" + s.id },
+      thumb,
+      el("div", { class: "body" },
+        el("div", { class: "head" }, el("div", { class: "title", text: s.title }),
+          el("div", { class: "page" }, "pág. " + s.page, s.secs ? el("span", { class: "secs", text: " · ≈ " + mmss(s.secs) }) : null)),
+        el("div", { class: "idline" }, el("span", { class: "tag", style: `background:${ownerColor(s.owner)}`, text: s.owner }), el("span", { text: s.id })),
+        seg, who,
+        el("div", { class: "comments" }, ...cs.map(commentView)),
+        addForm(s.id)));
+  };
+  const visible = s =>
+    (filters.section === "todas" || s.section === filters.section) &&
+    (filters.owner === "todos" || s.owner === filters.owner) &&
+    (filters.estado === "todos" || estadoOf(s.id) === filters.estado);
+
+  // ---- time budget ----
+  const LIMIT = 420, HANDOFF = 5;
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function renderTimer() {
+    const talk = deck.slides.filter(s => s.section !== "anexo");
+    // everything counts unless marked "Se va"; one title and one closing slide at most
+    const cap = list => {
+      const out = list.filter(s => s.section === "contenido");
+      for (const sec of ["portada", "despedida"]) {
+        const opts = list.filter(s => s.section === sec);
+        const one = opts.find(s => estadoOf(s.id) === "queda") || opts[0];
+        if (one) out.push(one);
+      }
+      return out;
+    };
+    const inc = cap(talk.filter(s => estadoOf(s.id) !== "va"));
+    const sum = l => l.reduce((a, s) => a + (s.secs || 0), 0);
+    const by = st => inc.filter(s => estadoOf(s.id) === st);
+    const keep = by("queda"), maybe = by("dudosa"), open = by("sin");
+    // speaker changes along the talk order (title and closing slides included)
+    const order = [...inc].sort((a, b) => a.page - b.page);
+    let changes = 0; for (let i = 1; i < order.length; i++) if (order[i].owner !== order[i - 1].owner) changes++;
+    const handoff = changes * HANDOFF;
+    const total = sum(inc) + handoff;
+    const scaleMax = Math.max(LIMIT * 1.1, total);
+    const pct = x => (100 * x / scaleMax) + "%";
+
+    const diff = total - LIMIT;
+    const verdict = diff > 0 ? el("span", { class: "verdict over", text: `Hay que quitar ${mmss(diff)}` })
+      : el("span", { class: "verdict ok", text: `Cabe · sobran ${mmss(-diff)}` });
+    const top = el("div", { class: "top" },
+      el("div", { class: "big" }, mmss(total), el("small", { text: " de 7:00 · todo lo que no está en «Se va»" })),
+      verdict,
+      el("span", { class: "meta", text: `Ya en «Queda»: ${mmss(sum(keep))}` }));
+
+    const track = el("div", { class: "track", role: "img", "aria-label": `Tiempo estimado ${mmss(total)} de 7:00` });
+    // one block per owner in talk order: solid = Queda, faded = sin decidir, striped = Dudosa
+    const LOOK = {
+      queda: c => `background:${c}`,
+      sin: c => `background:${c};opacity:.45`,
+      dudosa: c => `background:repeating-linear-gradient(45deg, ${c} 0 5px, transparent 5px 10px);box-shadow:inset 0 0 0 1px ${c}`,
+    };
+    const NAME = { queda: "quedan", sin: "sin decidir", dudosa: "dudosas" };
+    for (const o of OWNERS) for (const st of ["queda", "sin", "dudosa"]) {
+      const t = sum(inc.filter(s => s.owner === o && estadoOf(s.id) === st));
+      if (t) track.append(el("div", { class: "seg-o", style: `width:${pct(t)};${LOOK[st](ownerColor(o))}`, title: `${o} · ${NAME[st]}: ${mmss(t)}` }));
+    }
+    if (handoff) track.append(el("div", { class: "seg-o", style: `width:${pct(handoff)};background:var(--muted)`, title: `Cambios de ponente: ${mmss(handoff)}` }));
+    track.append(el("div", { class: "limit", style: `left:${pct(LIMIT)}` }));
+    const ticks = []; for (let x = 0; x <= scaleMax; x += 60) ticks.push(x);
+    const scale = el("div", { class: "scale" }, ...ticks.map(x => el("span", { style: `left:${pct(x)}`, text: mmss(x) })),
+      el("span", { style: `left:${pct(LIMIT)};font-weight:600;color:var(--ink)`, text: "7:00" }));
+
+    const legend = el("div", { class: "split" },
+      el("div", {}, el("span", { class: "owner-dot", style: "background:var(--ink)" }), "Quedan (macizo)", el("b", { text: mmss(sum(keep)) })),
+      el("div", {}, el("span", { class: "owner-dot", style: "background:repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--ink)" }), "Dudosas (rayado)", el("b", { text: mmss(sum(maybe)) })),
+      el("div", {}, el("span", { class: "owner-dot", style: "background:var(--ink);opacity:.45" }), "Sin decidir (claro)", el("b", { text: mmss(sum(open)) })),
+      el("div", {}, el("span", { class: "owner-dot", style: "background:var(--muted)" }), "Cambios de ponente", el("b", { text: mmss(handoff) })));
+    const split = el("div", { class: "split" }, ...OWNERS.map(o => {
+      const l = inc.filter(s => s.owner === o), kk = l.filter(s => estadoOf(s.id) === "queda");
+      return el("div", { title: `${kk.length} de ${l.length} ya en «Queda»` },
+        el("span", { class: "owner-dot", style: `background:${ownerColor(o)}` }), `${o} · ${l.length}`,
+        el("b", {}, mmss(sum(l)), el("span", { class: "secs", text: kk.length ? ` (${mmss(sum(kk))} ✓)` : "" })));
+    }));
+
+    document.getElementById("timer").replaceChildren(top, track, scale, legend, split,
+      el("p", { class: "note", text: `Cuenta todo lo que no está en «Se va». Estimación de habla real: ~30 s una diapositiva de texto corto, 45–50 s con tabla o figura, ~60 s si hay que explicar una fórmula o un diagrama; portada y despedida 10 s, de Escobar (cuenta una de cada aunque haya tres variantes); ${HANDOFF} s por cada cambio de ponente en el orden de la charla. El anexo no cuenta.` }));
+  }
+
+  function render() {
+    renderTimer();
+    for (const g of document.querySelectorAll(".filters .chip")) {
+      const key = g.parentElement.id === "f-section" ? "section" : g.parentElement.id === "f-owner" ? "owner" : "estado";
+      g.setAttribute("aria-pressed", String(filters[key] === g.dataset.val));
+    }
+    // tally over content slides
+    const content = deck.slides.filter(s => s.section === "contenido");
+    const n = k => content.filter(s => estadoOf(s.id) === k).length;
+    const t = document.getElementById("tally"); t.replaceChildren(
+      el("span", { class: "pill keep", text: `${n("queda")} quedan` }),
+      el("span", { class: "pill maybe", text: `${n("dudosa")} dudosas` }),
+      el("span", { class: "pill drop", text: `${n("va")} se van` }),
+      el("span", { class: "pill none", text: `${n("sin")} sin decidir · de ${content.length} de contenido` }));
+
+    // general comments
+    const g = document.getElementById("general");
+    g.replaceChildren(el("h3", { text: "Comentarios generales del borrador" }),
+      el("div", { class: "comments" }, ...commentsOf("general").map(commentView)), addForm("general"));
+
+    // blocks
+    const blocks = document.getElementById("blocks");
+    const keepFocus = document.activeElement && document.activeElement.id;
+    const drafts = {};
+    for (const ta of blocks.querySelectorAll("textarea")) if (ta.value) drafts[ta.id] = ta.value;
+    blocks.replaceChildren();
+    for (const [sec, label] of SECTIONS) {
+      const list = deck.slides.filter(s => s.section === sec && visible(s));
+      if (!list.length) continue;
+      const owners = [...new Set(list.map(s => s.owner))];
+      for (const o of owners) {
+        const sub = list.filter(s => s.owner === o);
+        blocks.append(el("section", { class: "block" },
+          el("h2", {}, el("span", { class: "owner-dot", style: `background:${ownerColor(o)}` }), `${label} · ${o} · ${sub.length}`),
+          el("div", { class: "grid" }, ...sub.map(card))));
+      }
+    }
+    const known = new Set(deck.slides.map(s => s.id).concat(["general"]));
+    const retired = [...new Set(state.comments.map(c => c.slide).concat(Object.keys(state.status)))].filter(id => !known.has(id));
+    if (retired.length && filters.estado === "todos") {
+      blocks.append(el("section", { class: "block" }, el("h2", { text: `Retiradas en esta versión · ${retired.length}` }),
+        el("div", { class: "grid" }, ...retired.map(id => el("article", { class: "card" }, el("div", { class: "body" },
+          el("div", { class: "idline" }, el("span", { text: id })), el("div", { class: "comments" }, ...commentsOf(id).map(commentView))))))));
+    }
+    if (!blocks.children.length) blocks.append(el("p", { class: "empty", text: "Ninguna diapositiva cumple estos filtros." }));
+    for (const [id, v] of Object.entries(drafts)) { const ta = document.getElementById(id); if (ta) ta.value = v; }
+    if (keepFocus) document.getElementById(keepFocus)?.focus();
+  }
+
+  render();
+
+  // ---- live data ----
+  (async () => {
+    const [db, user] = await Promise.all([window.claude?.use?.("db") ?? null, window.claude?.use?.("user") ?? null]);
+    state.user = user;
+    if (!db) { state.canWrite = false; notice("Abre esta página en claude.ai con la sesión iniciada para ver y dejar decisiones y comentarios."); render(); return; }
+    state.db = db;
+    if (user) {
+      state.me = await user.id();
+      const can = await user.can("data.write");
+      if (can === false) { state.canWrite = false; notice("Puedes ver la revisión, pero no tienes permiso para marcar ni comentar. Pide acceso de colaborador."); }
+    }
+    let loaded = { status: false, comments: false };
+    const timer = setTimeout(() => { if (!loaded.status || !loaded.comments) notice("Todavía no se pueden cargar las decisiones guardadas; lo que ves puede no estar al día."); }, 10000);
+    const done = (k, snap) => { if (!snap.metadata.fromCache) loaded[k] = true; if (loaded.status && loaded.comments) { clearTimeout(timer); if (document.getElementById("notice").textContent.startsWith("Todavía")) notice(""); } };
+    db.collection("status").onSnapshot(snap => {
+      const next = {}; for (const d of snap.docs) next[d.id] = d.data();
+      state.status = next; done("status", snap); render(); refreshNames();
+    }, () => { clearTimeout(timer); notice("Se perdió la conexión con las decisiones guardadas. Recarga la página."); });
+    db.collection("comments").onSnapshot(snap => {
+      state.comments = snap.docs.map(d => ({ _id: d.id, ...d.data() }));
+      done("comments", snap); render(); refreshNames();
+    }, () => { clearTimeout(timer); notice("Se perdió la conexión con los comentarios. Recarga la página."); });
+  })();
+})();
+</script>

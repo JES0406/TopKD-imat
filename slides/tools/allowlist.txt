@@ -1,0 +1,10 @@
+4,5      # ADR 0004: ~4.5–6 ms por lote (coste pérdida topológica)
+94,29    # results/scratch_grid/README.md: Teacher probe 94.29 %
+0,1      # results/scratch_grid/README.md: lr 0.1
+1,13     # docs/plan.md W4: ganancia media validación +1.13 pt (30→60 épocas)
+0,5      # docs/plan.md W4: umbral 0.5 pt
+8        # ADR 0004: −8 / −18 / −27 % MSE PI entre lotes
+18       # ADR 0004
+27       # ADR 0004
+13,3     # results/scratch_grid/summary.csv Top-pi_free mst_short_same_class 0.13337
+16,6     # results/scratch_grid/summary.csv Top-pi_free nearest_centroid_acc 0.1661
