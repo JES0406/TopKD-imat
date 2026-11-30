@@ -1,0 +1,91 @@
+#import "../lib.typ": *
+
+#let quien = "Marcos"
+
+= Anexo · preguntas sobre la técnica
+
+#pregunta(
+  id: "q-marcos-01-h1",
+  owner: quien,
+  title: "¿Por qué solo H0 y no también H1?",
+  fuente: [Informe §TopKD, "Pérdida topológica" (ablación del artículo de Kim et al., 2024).],
+)[
+  - $H_0$ son las componentes conexas: en clasificación, idealmente cada componente persistente es una clase.
+  - El artículo lo comprueba: solo $H_0$ da 71,58 % frente a 71,36 % con $H_0$ y $H_1$.
+  - Su argumento: $H_1$ no aporta información relevante y emborrona el diagrama.
+  - Además, $H_0$ admite el cálculo exacto y diferenciable por el MST.
+]
+
+#pregunta(
+  id: "q-marcos-02-ripsnet",
+  owner: quien,
+  title: "Sin RipsNet, ¿es justa la comparación con el artículo?",
+  fuente: [Informe §TopKD, "Cálculo exacto del diagrama de persistencia frente a RipsNet"; §Introducción.],
+)[
+  - Usamos la persistencia *exacta*: medimos el efecto de destilar la topología sin el error de aproximación de una red auxiliar.
+  - El propio artículo reconoce que la imagen exacta de un lote de 64 cuesta 1,07 ms con Gudhi.
+  - No replicamos su configuración (CIFAR-10, ResNet-8 podada, `h0-pi-norm` con nuestra normalización):
+    comparamos tendencias, no cifras.
+  #a-preparar[Si RipsNet, al suavizar, pudiera actuar como regularizador que ayude en precisión.]
+]
+
+#pregunta(
+  id: "q-marcos-03-diferenciable",
+  owner: quien,
+  title: "¿Qué pasa cuando el MST cambia o hay empates? ¿Es diferenciable?",
+  fuente: [Informe §TopKD, "Árbol de expansión mínima"; ADR 0004 del repositorio.],
+)[
+  - Dentro de una región donde el MST no cambia, cada muerte es una distancia: diferenciable en las posiciones.
+  - Al cambiar el MST, la selección de aristas salta y el gradiente cambia de régimen, como una ReLU en su codo.
+  - La parte combinatoria no tiene derivada útil con ninguna librería; el gradiente pasa solo por los valores seleccionados (ADR 0004).
+  #a-preparar[La memoria dice que el conjunto de fallo "debería ser de medida 0": cerrar el argumento (los empates
+    exigen igualdades entre distancias).]
+]
+
+#pregunta(
+  id: "q-marcos-04-coste",
+  owner: quien,
+  title: "¿Cuánto cuesta calcular la pérdida topológica?",
+  fuente: [Informe §TopKD; ADR 0004 del repositorio.],
+)[
+  - 64 puntos: matriz de 2016 distancias, MST con Kruskal sobre la copia sin gradiente.
+  - Medido en el proyecto (ADR 0004): unos 4,5–6 ms por lote en GPU para los tres Layer Pairs, sobre todo por la
+    copia GPU → CPU del MST; memoria despreciable.
+]
+
+#pregunta(
+  id: "q-marcos-05-topologica",
+  owner: quien,
+  title: "¿h0-matched sigue siendo una pérdida topológica o ya es métrica?",
+  fuente: [Informe §Destilación topológica con correspondencias; Moor et al. (2020).],
+)[
+  - Compara *distancias* entre pares concretos, pero solo en los pares que la topología selecciona: las aristas
+    del MST, que definen $H_0$.
+  - Es la idea de _Topological Autoencoders_ (Moor et al.) restringida a $H_0$.
+  - Diferencia con `h0-pi-norm`: no es invariante a permutaciones; sabe qué imagen es cada punto.
+  #a-preparar[Cómo presentarla: "pérdida métrica guiada por la topología" frente a "topológica" en sentido estricto.]
+]
+
+#pregunta(
+  id: "q-marcos-06-gromov",
+  owner: quien,
+  title: "Si la pérdida matched es cero, ¿las dos nubes son isométricas?",
+  fuente: [Informe §Destilación topológica con correspondencias.],
+)[
+  - $cal(L)_"matched" = 0$ implica que las distancias normalizadas coinciden en las aristas de *ambos* MST.
+  - No fija las distancias fuera de esos 63 + 63 pares: no implica isometría.
+  #a-preparar[Relación con la distancia de Gromov–Hausdorff y qué se puede afirmar de los MST de ambas nubes
+    (no está en la memoria ni en el temario indexado).]
+]
+
+#pregunta(
+  id: "q-marcos-07-solo-mst",
+  owner: quien,
+  title: "¿Por qué solo las aristas del MST y para qué sirve el término L_S?",
+  fuente: [Informe §Destilación topológica con correspondencias.],
+)[
+  - Todos los pares (2016) son caros y obligan a copiar distancias irrelevantes (un camión concreto frente a un caballo concreto).
+  - Las aristas del MST son exactamente las que definen $H_0$: las cortas unen vecinos, las largas separan clases.
+  - $cal(L)_T$ solo mira el MST del profesor: si el estudiante acerca o aleja otros pares, no se entera.
+    $cal(L)_S$ añade el MST del estudiante y lo penaliza.
+]

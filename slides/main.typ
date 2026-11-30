@@ -33,3 +33,8 @@
 #include "bloques/4-escobar.typ"
 #include "bloques/5-pedro.typ"
 #include "bloques/99-despedidas.typ"
+#include "anexo/1-ahumada.typ"
+#include "anexo/2-mario.typ"
+#include "anexo/3-marcos.typ"
+#include "anexo/4-escobar.typ"
+#include "anexo/5-pedro.typ"
