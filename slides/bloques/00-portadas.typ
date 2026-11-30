@@ -7,7 +7,7 @@
 #let fecha = [4 de diciembre de 2026]
 
 // A · tipográfica mínima
-#lienzo(id: "comun-portada-a", title: "Portada A · tipográfica")[
+#lienzo(id: "comun-portada-a", owner: "Escobar", title: "Portada A · tipográfica")[
   #pad(x: 2.4em, y: 2em)[
     #v(1fr)
     #text(size: 1em, fill: palette.accent, weight: "medium", tracking: .08em)[TOPKD · CIFAR-10]
@@ -23,7 +23,7 @@
 ]
 
 // B · curva de imagen de persistencia de fondo (decorativa)
-#lienzo(id: "comun-portada-b", title: "Portada B · curva de persistencia")[
+#lienzo(id: "comun-portada-b", owner: "Escobar", title: "Portada B · curva de persistencia")[
   #place(bottom, cetz.canvas(length: 1cm, {
     import cetz.draw: *
     let g(x, m, s, w) = w * calc.exp(-calc.pow(x - m, 2) / (2 * s * s))
@@ -42,7 +42,7 @@
 ]
 
 // C · bloque de color con autores
-#lienzo(id: "comun-portada-c", title: "Portada C · bloque de color")[
+#lienzo(id: "comun-portada-c", owner: "Escobar", title: "Portada C · bloque de color")[
   #grid(
     columns: (58%, 42%),
     rows: 100%,

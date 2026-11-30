@@ -4,7 +4,7 @@
 #let repo = [github.com/JES0406/TopKD-imat]
 
 // A · gracias + repositorio
-#lienzo(id: "comun-despedida-a", title: "Despedida A · gracias")[
+#lienzo(id: "comun-despedida-a", owner: "Escobar", title: "Despedida A · gracias")[
   #align(center + horizon)[
     #text(size: 2.4em, weight: "semibold", fill: palette.ink)[Gracias]
     #v(.4em)
@@ -15,7 +15,7 @@
 ]
 
 // B · la conclusión en una frase
-#lienzo(id: "comun-despedida-b", title: "Despedida B · conclusión", fill: palette.ink)[
+#lienzo(id: "comun-despedida-b", owner: "Escobar", title: "Despedida B · conclusión", fill: palette.ink)[
   #pad(x: 3em)[
     #set text(fill: palette.paper)
     #v(1fr)
@@ -30,7 +30,7 @@
 ]
 
 // C · ¿Preguntas?
-#lienzo(id: "comun-despedida-c", title: "Despedida C · preguntas")[
+#lienzo(id: "comun-despedida-c", owner: "Escobar", title: "Despedida C · preguntas")[
   #set align(horizon)
   #grid(
     columns: (1fr, 1fr),
