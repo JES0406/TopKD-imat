@@ -26,6 +26,10 @@
 #show math.equation: set text(font: "Fira Math")
 #set par(justify: false)
 
-#diapo(id: "prueba", owner: "Común", title: "Prueba")[
-  Diapositiva de prueba con $X subset RR^d$.
-]
+#include "bloques/00-portadas.typ"
+#include "bloques/1-ahumada.typ"
+#include "bloques/2-mario.typ"
+#include "bloques/3-marcos.typ"
+#include "bloques/4-escobar.typ"
+#include "bloques/5-pedro.typ"
+#include "bloques/99-despedidas.typ"
