@@ -25,7 +25,7 @@
   - Se asigna cada imagen al centroide de clase más cercano en el espacio de características: mide si las
     clases forman grupos compactos y separados.
   - KD 81,8 % → `h0-pi-norm` ≈ 61,5 %.
-  - Complementa a la sonda lineal: separabilidad lineal frente a agrupamiento por distancia (figura (b)).
+  - Complementa a la cabeza de sondeo: separabilidad lineal frente a agrupamiento por distancia (figura (b)).
 ]
 
 #pregunta(
@@ -41,14 +41,14 @@
 ]
 
 #pregunta(
-  id: "q-pedro-04-peor-que-azar",
+  id: "q-pedro-04-bajo-sin-entrenar",
   owner: quien,
-  title: "¿Por qué solo h0-pi-norm da peor sonda que una red sin entrenar?",
-  fuente: [Informe §Entrenamiento sin etiquetas y §Comparación de las representaciones topológicas.],
+  title: "¿Por qué solo h0-pi-norm queda por debajo de una red sin entrenar?",
+  fuente: [Informe §Entrenamiento sin etiquetas; `results/scratch_grid/summary.csv` (Top `h0-pi-norm` sin etiquetas).],
 )[
   - Sin entrenar: 38,1 %. Solo `h0-pi-norm`: 21,37 ± 1,23 %. Solo `h0-matched`: 79,52 ± 0,08 %.
   - La pérdida solo pide que las *escalas* de fusión coincidan; cualquier reparto de imágenes con esas escalas vale.
-  - Compatible con lo observado: la geometría se comprime (dimensión efectiva ≈ 2,7) y se pierde la estructura por clases.
+  - En esas nubes solo el 13,3 % de las aristas cortas del MST une imágenes de la misma clase, y el centroide más cercano acierta el 16,6 %.
   - Minimizar la diferencia entre imágenes de persistencia no garantiza características útiles para clasificar.
 ]
 

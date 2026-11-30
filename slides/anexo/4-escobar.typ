@@ -14,7 +14,7 @@
   - Cada lote da una estimación ruidosa; el entrenamiento promedia sobre muchos lotes y las métricas se miden
     en todo el test, por lotes de 64.
   - Medido en el profesor (ADR 0004): con lotes equilibrados de 80 el objetivo $H_0$ varía menos entre lotes
-    (−8 / −18 / −27 % en el MSE de la imagen, por Layer Pair). No se adoptó.
+    (−8 / −18 / −27 % en el MSE de la imagen, por par de capas). No se adoptó.
 ]
 
 #pregunta(
@@ -23,7 +23,7 @@
   title: "Con 3 semillas, ¿son significativas las diferencias?",
   fuente: [Informe §Resultados, tabla de precisión.],
 )[
-  - KD frente a Baseline: 86,10 ± 0,02 frente a 85,30 ± 0,19. La diferencia es mucho mayor que la dispersión.
+  - KD frente a Baseline: 86,10 ± 0,02 frente a 85,30 ± 0,19.
   - KD+Top frente a KD: diferencias pequeñas frente a la variabilidad entre semillas; no afirmamos mejora.
   - Tres pares, sin etiquetas: 86,31 ± 0,26, la diferencia con KD es pequeña en relación con esa variabilidad.
   #a-preparar[No hay test estadístico formal en la memoria.]
@@ -38,7 +38,7 @@
   - Búsqueda con semilla 0, 60 épocas, KD+Top con etiquetas: `w_kd` ∈ {1, 2, 4} × `w_top` por pérdida, más un
     control KD en cada `w_kd`.
   - Criterio: mejor precisión de *validación* en la última época, nunca test.
-  - Elegido para todo: `w_kd` 2 y `w_top` 1 en ambas pérdidas. Sin etiquetas se heredan (no hay CE que equilibrar).
+  - Elegido para todo: `w_kd` 2 y `w_top` 1 en ambas pérdidas (ablación de tres pares: `w_top` 3, el mismo peso en el último par). Sin etiquetas se heredan (no hay CE que equilibrar).
   - Fijos sin buscar: temperatura 4, lote 64, lr 0,1, SGD con weight decay 5e-4.
 ]
 
@@ -68,10 +68,10 @@
   id: "q-escobar-06-sonda",
   owner: quien,
   title: "¿Cómo evaluáis un modelo entrenado sin etiquetas?",
-  fuente: [Informe §Entrenamiento sin etiquetas; `results/scratch_grid/README.md`; `training/probe.py`.],
+  fuente: [Informe §Entrenamiento sin etiquetas; `results/scratch_grid/README.md`; `src/topkd_imat/training/probe.py`.],
 )[
   - Sin etiquetas ni salidas del profesor, la cabeza del estudiante no recibe señal: no se puede usar su precisión.
-  - Ajustamos un *clasificador lineal* (sonda) sobre las características congeladas del último par, con L-BFGS
+  - Ajustamos una *cabeza de sondeo* (clasificador lineal) sobre las características congeladas del último par, con L-BFGS
     sobre el conjunto de entrenamiento, y medimos en test.
-  - Referencias: estudiante sin entrenar 38,1 %; profesor 94,29 % con la misma sonda.
+  - Referencias: estudiante sin entrenar 38,1 %; profesor 94,29 % con la misma cabeza de sondeo.
 ]

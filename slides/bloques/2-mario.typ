@@ -20,6 +20,7 @@
     columns: (1.1fr, 1fr),
     gutter: 1.2em,
     [
+      #set text(size: .9em)
       - Podamos una ResNet-20 de CIFAR-100 (68,83 %) hasta una *ResNet-8*. Tras la poda: 1,29 % (azar).
       - En CIFAR-10, los pesos podados conservan información frente a pesos reiniciados.
       - Reentrenada 30 épocas en CIFAR-100 y ajustada en CIFAR-10: 85,63 %.
@@ -44,6 +45,7 @@
         [7], [Ajustar el modelo 6 en CIFAR-10], [85,63 %],
         table.hline(stroke: .6pt),
       )
+      #text(size: .85em, fill: palette.muted)[1–4 en CIFAR-10. Pruebas orientativas con versiones preliminares del entrenamiento.]
     ],
   )
 ]

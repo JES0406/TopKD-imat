@@ -26,14 +26,14 @@
 
 #diapo(id: "pedro-20-dimension", owner: quien, title: "h0-pi-norm comprime la geometría")[
   - La varianza de KD+Top `h0-pi-norm` se concentra en menos direcciones que en KD:
-    dimensión efectiva ≈ #dato[2,7] frente a #dato[12,0].
+    dimensión efectiva ≈ #dato[2,7] frente a #dato[12,0] (semilla 0).
   - Compatible con aproximar el descriptor topológico mediante una representación de baja dimensión.
   #align(center, image("../figs/fig4_dimension.png", height: 62%))
 ]
 
 #diapo(id: "pedro-21-sin-etiquetas", owner: quien, title: "Solo topología, sin etiquetas")[
   - Entrenamos *solo* con la pérdida topológica: sin etiquetas y sin las salidas del profesor.
-  - Evaluamos con un clasificador lineal sobre las características congeladas (sonda lineal).
+  - Evaluamos con un clasificador lineal sobre las características congeladas (cabeza de sondeo).
   #v(.6em)
   #align(center)[
     #set text(size: 1.05em)
@@ -49,7 +49,7 @@
       table.hline(stroke: .6pt),
     )
   ]
-  - `h0-pi-norm` queda *por debajo de una red sin entrenar*: copiar la imagen de persistencia no da características útiles.
+  - `h0-pi-norm` queda *por debajo de una red sin entrenar*: minimizar la diferencia entre imágenes de persistencia no garantiza características útiles para clasificar.
   - `h0-matched` aprende representaciones útiles *sin usar etiquetas*: la correspondencia transfiere información del profesor.
 ]
 
@@ -57,7 +57,7 @@
   + *KD convencional basta* para mejorar al estudiante; sus resultados son prácticamente iguales con y sin etiquetas.
   + *Ninguna pérdida topológica mejora de forma consistente* la precisión de KD en CIFAR-10.
   + *Imágenes de persistencia parecidas ≠ mismas relaciones entre imágenes*: `h0-pi-norm` copia las escalas a
-    las que se unen las componentes, pero no las agrupaciones.
+    las que se unen las componentes, pero puede hacerlo sin conservar las agrupaciones.
   + *La correspondencia entre puntos importa*: `h0-matched` conserva parte de las relaciones y aprende
     representaciones útiles incluso sin etiquetas.
 ]

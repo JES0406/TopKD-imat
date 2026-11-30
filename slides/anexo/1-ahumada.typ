@@ -89,7 +89,7 @@
 )[
   - Temario: los datos de $RR^n$ viven cerca de una subvariedad $M$ con $dim M = m << n$, más ruido transversal.
   - Informe: con `h0-pi-norm` la varianza se concentra en pocas direcciones (dimensión efectiva ≈ 2,7 frente a
-    12,0 de KD): la red copia el descriptor con una representación casi de baja dimensión.
+    12,0 de KD): compatible con aproximar el descriptor mediante una representación de baja dimensión (semilla 0).
   #a-preparar[La dimensión efectiva es una medida lineal (PCA), no una estimación de la dimensión intrínseca de $M$.]
 ]
 
@@ -102,7 +102,7 @@
   - Nuestra pérdida KD es $T^2 dot op("KL")(op("softmax")(z_T \/ T) || op("softmax")(z_S \/ T))$ con $T = 4$: una
     divergencia entre distribuciones del símplice de 10 clases.
   - Amari: localmente $D_"KL" [xi : xi + d xi] = 1/2 g_(i j) d xi^i d xi^j$, con $g$ la *métrica de Fisher*,
-    la única métrica invariante (Chentsov).
-  - La KD acerca al estudiante al profesor en la geometría de Fisher de las salidas; TopKD añade la
-    geometría de las representaciones internas.
+    la única métrica invariante salvo una constante (Chentsov).
+  - A segundo orden, la KD mide la separación entre las salidas con la métrica de Fisher (no es su distancia
+    geodésica); TopKD añade la geometría de las representaciones internas.
 ]

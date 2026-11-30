@@ -13,7 +13,7 @@
   - *TopKD*: además, que imite la *forma* de las representaciones internas del profesor.
 ]
 
-#diapo(id: "marcos-11-topkd", owner: quien, title: "TopKD: Layer Pairs y pérdida total")[
+#diapo(id: "marcos-11-topkd", owner: quien, title: "TopKD: pares de capas y pérdida total")[
   #grid(
     columns: (1fr, 1fr),
     gutter: 1.2em,
@@ -26,7 +26,7 @@
         table.hline(stroke: .6pt),
         [], [*Profesor ResNet-56*], [*Estudiante ResNet-8*],
         table.hline(stroke: .4pt),
-        [Etapas (Layer Pairs)], [3], [3],
+        [Etapas (pares de capas)], [3], [3],
         [Canales por etapa], [16/32/64], [16/32/64],
         [Bloques por etapa], [9], [1],
         [Parámetros], [855.770], [78.042],
@@ -34,7 +34,7 @@
       )
     ],
     [
-      - Mismo número de etapas y misma dimensión de salida ⇒ podemos emparejar capas: *Layer Pairs*.
+      - Mismo número de etapas y misma dimensión de salida ⇒ podemos emparejar capas: *pares de capas* (Layer Pairs).
       - Un lote de 64 imágenes tras la primera etapa da 64 puntos en $RR^16$: la *nube de puntos del estado latente*.
     ],
   )
@@ -84,7 +84,8 @@
 
 #diapo(id: "marcos-15-matched", owner: quien, title: "Pérdida con correspondencias: h0-matched")[
   #set text(size: .9em)
-  - Mismo lote, mismo orden ⇒ sabemos qué punto es cada imagen: $tilde(d)_T (i, j) = tilde(d)(t_i, t_j)$, $tilde(d)_S (i, j) = tilde(d)(s_i, s_j)$.
+  - Mismo lote, mismo orden ⇒ sabemos qué punto es cada imagen: \
+    $tilde(d)_T (i, j) = tilde(d)(t_i, t_j)$ y $tilde(d)_S (i, j) = tilde(d)(s_i, s_j)$.
   - Comparar *todos* los pares (2016) es caro y obliga a copiar distancias irrelevantes. Usamos solo las
     *63 aristas del MST*: las que definen $H_0$ (cortas = vecinos, largas = entre clases).
   #grid(
@@ -93,6 +94,6 @@
     $ cal(L)_S = 1 / (n-1) sum_((i, j) in E_"MST" (X_S)) (tilde(d)_S (i, j) - tilde(d)_T (i, j))^2 $,
   )
   $ cal(L)_"matched" = 1 / 2 (cal(L)_T + cal(L)_S) $
-  - $cal(L)_S$ penaliza al estudiante que acerca o aleja pares fuera del MST del profesor.
+  - $cal(L)_T$ no ve un par que el estudiante acerca hasta unirlo en su propio MST; $cal(L)_S$ sí lo penaliza.
     Inspirada en Moor et al. (_Topological Autoencoders_), restringida a $H_0$.
 ]

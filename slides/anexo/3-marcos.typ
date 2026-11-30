@@ -49,7 +49,7 @@
   fuente: [Informe §TopKD; ADR 0004 del repositorio.],
 )[
   - 64 puntos: matriz de 2016 distancias, MST con Kruskal sobre la copia sin gradiente.
-  - Medido en el proyecto (ADR 0004): unos 4,5–6 ms por lote en GPU para los tres Layer Pairs, sobre todo por la
+  - Medido en el proyecto (ADR 0004): unos 4,5–6 ms por lote en GPU para los tres pares de capas, sobre todo por la
     copia GPU → CPU del MST; memoria despreciable.
 ]
 
@@ -74,8 +74,9 @@
 )[
   - $cal(L)_"matched" = 0$ implica que las distancias normalizadas coinciden en las aristas de *ambos* MST.
   - No fija las distancias fuera de esos 63 + 63 pares: no implica isometría.
-  #a-preparar[Relación con la distancia de Gromov–Hausdorff y qué se puede afirmar de los MST de ambas nubes
-    (no está en la memoria ni en el temario indexado).]
+  #a-preparar[Argumento propuesto en la revisión (no está en la memoria, comprobar): si $cal(L)_"matched" = 0$,
+    $w_S (E_S) <= w_S (E_T) = w_T (E_T) <= w_T (E_S) = w_S (E_S)$, así que $E_T$ también es MST de $X_S$ y los
+    diagramas $H_0$ normalizados coinciden. Relación con Gromov–Hausdorff: no está en el temario indexado.]
 ]
 
 #pregunta(
@@ -86,6 +87,6 @@
 )[
   - Todos los pares (2016) son caros y obligan a copiar distancias irrelevantes (un camión concreto frente a un caballo concreto).
   - Las aristas del MST son exactamente las que definen $H_0$: las cortas unen vecinos, las largas separan clases.
-  - $cal(L)_T$ solo mira el MST del profesor: si el estudiante acerca o aleja otros pares, no se entera.
-    $cal(L)_S$ añade el MST del estudiante y lo penaliza.
+  - $cal(L)_T$ solo mira el MST del profesor: si el estudiante acerca otro par hasta unirlo en su MST, no se entera;
+    $cal(L)_S$ mira el MST del estudiante y lo penaliza. Un par que se aleja fuera de ambos MST no se ve.
 ]

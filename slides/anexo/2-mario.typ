@@ -8,7 +8,7 @@
   id: "q-mario-01-cifar10",
   owner: quien,
   title: "¿Por qué CIFAR-10 y no CIFAR-100 como el artículo?",
-  fuente: [Informe §Selección de base de datos y de modelos.],
+  fuente: [Informe §Selección de base de datos y de modelos; §TopKD, "Árbol de expansión mínima".],
 )[
   - Diez clases son mucho más manejables para diseñar visualizaciones de la estructura por clases.
   - Con 10 clases bien separadas esperamos 9 aristas largas en el MST: una firma clara de $H_0$ que podemos medir.
@@ -57,6 +57,6 @@
   fuente: [Informe §TopKD, tabla profesor/estudiante.],
 )[
   - Mismo número de etapas (3) y misma dimensión de salida por etapa (16, 32 y 64 canales).
-  - Así, tras cada etapa, ambas redes dan nubes en el mismo $RR^d$ para las mismas 64 imágenes: los *Layer Pairs*.
+  - Así, tras cada etapa, ambas redes dan nubes en el mismo $RR^d$ para las mismas 64 imágenes: los *pares de capas*.
   - La diferencia está en la profundidad: 9 bloques por etapa en el profesor, 1 en el estudiante.
 ]
