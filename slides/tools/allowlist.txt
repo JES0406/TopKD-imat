@@ -12,3 +12,4 @@
 0,3      # results/search_last-pair/README.md: w_top 0.3
 38       # docs/adr/0007: centroide más cercano 38 % (par 0 del profesor)
 55       # docs/adr/0007: centroide más cercano 55 % (par 1 del profesor)
+85,59    # results/scratch_grid/summary.csv: probe_acc_mean de Baseline_sup (0.85587)

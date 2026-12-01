@@ -143,33 +143,56 @@
   text(size: 11pt, fill: student-c, weight: "medium")[estudiante],
 )
 
-/// Accuracy (%) per condition: mean ± standard deviation over 3 seeds, from the memoria's table.
-/// Filled dot = con etiquetas, open dot = sin etiquetas.
+/// Accuracy (%) per condition: mean ± standard deviation over 3 seeds, from the memoria's tables.
+/// Filled dot = con etiquetas, open dot = sin etiquetas. The fourth field marks the "sin etiquetas"
+/// value as measured with the cabeza de sondeo (Top alone has no trained classification head):
+/// drawn as an open diamond on the cut-off lower segments of the axis.
 #let precision-datos = (
-  ("Baseline", (85.30, 0.19), none),
-  ("KD", (86.10, 0.02), (86.09, 0.21)),
-  ("Top\npi-norm", (83.19, 0.58), none),
-  ("Top\nmatched", (84.95, 0.27), none),
-  ("KD+Top\npi-norm", (85.62, 0.36), (85.62, 0.25)),
-  ("KD+Top\nmatched", (85.85, 0.41), (85.99, 0.23)),
-  ("KD+Top matched\ntres pares", none, (86.31, 0.26)),
+  ("Baseline", (85.30, 0.19), none, false),
+  ("KD", (86.10, 0.02), (86.09, 0.21), false),
+  ("Top\npi-norm", (83.19, 0.58), (21.37, 1.23), true),
+  ("Top\nmatched", (84.95, 0.27), (79.52, 0.08), true),
+  ("KD+Top\npi-norm", (85.62, 0.36), (85.62, 0.25), false),
+  ("KD+Top\nmatched", (85.85, 0.41), (85.99, 0.23), false),
+  ("KD+Top matched\ntres pares", none, (86.31, 0.26), false),
 )
 
 #let precision-chart(escala: 1) = cetz.canvas(length: escala * 1cm, {
   import cetz.draw: *
-  let (ylo, yhi) = (82.5, 87)
-  let h = 6.0
+  // Broken axis: three segments (lo, hi, bottom, height, ticks), bottom to top.
+  let tramos = (
+    (19.5, 23.5, 0, 1.3, (20, 22)),
+    (78.8, 80.2, 1.9, 1.1, (79, 80)),
+    (82.5, 87, 3.6, 5.2, (83, 84, 85, 86, 87)),
+  )
+  let h = 3.6 + 5.2
   let dx = 2.3
-  let y(v) = (v - ylo) / (yhi - ylo) * h
+  let y(v) = {
+    for (lo, hi, b, alto, _) in tramos {
+      if v >= lo and v <= hi { return b + (v - lo) / (hi - lo) * alto }
+    }
+    panic("valor fuera de los tramos del eje: " + str(v))
+  }
   let w = dx * precision-datos.len()
-  for t in (83, 84, 85, 86, 87) {
-    line((0, y(t)), (w, y(t)), stroke: .4pt + rgb("#dcd8cf"))
-    content((-.15, y(t)), text(size: 10pt, fill: muted, str(t)), anchor: "east")
+  for (lo, hi, b, alto, ticks) in tramos {
+    for t in ticks {
+      line((0, y(t)), (w, y(t)), stroke: .4pt + rgb("#dcd8cf"))
+      content((-.15, y(t)), text(size: 10pt, fill: muted, str(t)), anchor: "east")
+    }
+    line((0, b), (0, b + alto), stroke: .8pt + muted)
+  }
+  // Cut marks between segments.
+  for (_, _, b, _, _) in tramos.slice(1) {
+    for x in (0, w) {
+      for dy in (-.42, -.18) {
+        line((x - .15, b + dy - .08), (x + .15, b + dy + .08), stroke: .8pt + muted)
+      }
+    }
   }
   content((-1.1, h / 2), text(size: 10pt, fill: muted)[precisión en test (%)], angle: 90deg)
   line((0, y(85.30)), (w, y(85.30)), stroke: (paint: muted, thickness: .8pt, dash: "dashed"))
   content((w + .1, y(85.30)), text(size: 9pt, fill: muted)[Baseline], anchor: "west")
-  for (i, (nombre, con, sin)) in precision-datos.enumerate() {
+  for (i, (nombre, con, sin, sondeo)) in precision-datos.enumerate() {
     let xc = (i + .5) * dx
     for (k, v) in (con, sin).enumerate() {
       if v == none { continue }
@@ -178,7 +201,13 @@
       line((x, y(m - sd)), (x, y(m + sd)), stroke: 1.4pt + accent)
       line((x - .1, y(m - sd)), (x + .1, y(m - sd)), stroke: 1.4pt + accent)
       line((x - .1, y(m + sd)), (x + .1, y(m + sd)), stroke: 1.4pt + accent)
-      circle((x, y(m)), radius: .14, fill: if k == 0 { accent } else { white }, stroke: 1.6pt + accent)
+      if k == 1 and sondeo {
+        let r = .19
+        line((x, y(m) + r), (x + r, y(m)), (x, y(m) - r), (x - r, y(m)), close: true,
+          fill: white, stroke: 1.6pt + accent)
+      } else {
+        circle((x, y(m)), radius: .14, fill: if k == 0 { accent } else { white }, stroke: 1.6pt + accent)
+      }
     }
     content((xc, -.2), align(center, text(size: 9.5pt, fill: ink, nombre)), anchor: "north")
   }
