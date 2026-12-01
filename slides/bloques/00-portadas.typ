@@ -1,5 +1,6 @@
 #import "../lib.typ": *
 #import "@preview/cetz:0.5.3"
+#import "../diagramas/topo.typ": topkd-esquema
 
 #let titulo = [Topología aplicada a la destilación de conocimiento]
 #let autores = [Javier Ahumada · Javier Escobar · Marcos Garrido · Mario Alonso · Pedro Meseguer]
@@ -23,7 +24,7 @@
 ]
 
 // B · curva de imagen de persistencia de fondo (decorativa)
-#lienzo(id: "comun-portada-b", owner: "Escobar", title: "Portada B · curva de persistencia")[
+#lienzo(id: "comun-portada-b", owner: "Escobar", title: "Portada B · esquema de TopKD")[
   #place(bottom, cetz.canvas(length: 1cm, {
     import cetz.draw: *
     let g(x, m, s, w) = w * calc.exp(-calc.pow(x - m, 2) / (2 * s * s))
@@ -39,6 +40,10 @@
     #v(.3em)
     #text(size: .7em, fill: palette.muted)[#curso · #fecha]
   ]
+  #place(right + horizon, dx: -2.2em, dy: 5.4em, box(fill: palette.paper.transparentize(10%), inset: .6em, radius: 6pt)[
+    #topkd-esquema(escala: 1.25)
+    #align(right, text(size: .5em, fill: palette.muted)[Esquema de TopKD, basado en Kim et al. (2024)])
+  ])
 ]
 
 // C · bloque de color con autores

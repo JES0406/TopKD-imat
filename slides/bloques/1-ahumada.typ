@@ -1,5 +1,6 @@
 #import "../lib.typ": *
 #import "../diagramas/nube.typ": nube-mst
+#import "../diagramas/topo.typ": diagrama-h0, imagen-h0, mst-ordenado, barras-h0
 
 #let quien = "Ahumada"
 
@@ -33,13 +34,25 @@
   - En nuestro caso: lotes de 64 imágenes, nubes en $RR^16$, $RR^32$ y $RR^64$ (una por etapa de la red).
 ]
 
-#diapo(id: "ahumada-04-vr", owner: quien, title: "Complejo de Vietoris–Rips y filtración")[
-  $ op("VR")_r (X) = {sigma subset.eq X: d(x_i, x_j) <= r " para cualesquiera " x_i, x_j in sigma} $
-  - Dos puntos se unen con una arista si su distancia no supera $r$; $k+1$ puntos unidos dos a dos
-    forman un símplice de dimensión $k$.
-  - No elegimos una escala: aumentamos $r$ y las conexiones se conservan,
-  $ op("VR")_(r_1) (X) subset.eq op("VR")_(r_2) (X) subset.eq dots.c subset.eq op("VR")_(r_n) (X), quad r_1 <= dots.c <= r_n $
-  - Esta sucesión es la *filtración*: vemos qué estructuras aparecen y desaparecen al cambiar la escala.
+#diapo(id: "ahumada-04-vr", owner: quien, title: "De la nube a su imagen de persistencia")[
+  #let flecha = text(size: 2em, fill: palette.muted)[→]
+  #v(.6em)
+  #grid(
+    columns: (1fr, auto, 1fr, auto, 1fr),
+    column-gutter: .6em,
+    align: center + horizon,
+    nube-mst(escala: 1.0), flecha, diagrama-h0(escala: 1.45), flecha, imagen-h0(escala: 1.45),
+  )
+  #v(.4em)
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 1.2em,
+    text(size: .78em)[*Nube de puntos.* Filtración de Vietoris–Rips: unimos los puntos a distancia $<= r$ y hacemos crecer $r$.],
+    text(size: .78em)[*Diagrama de persistencia $H_0$.* Todas las componentes nacen en $0$; cada punto es una muerte $d_i$.],
+    text(size: .78em)[*Imagen de persistencia.* Una gaussiana por muerte, ponderada por su persistencia: un vector de tamaño fijo.],
+  )
+  #v(1fr)
+  #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo con una nube pequeña; en rojo, las dos muertes más tardías (fusiones entre grupos).]
 ]
 
 #diapo(id: "ahumada-05-persistencia", owner: quien, title: "Homología persistente y H0")[
@@ -53,21 +66,17 @@
 
 #diapo(id: "ahumada-06-mst", owner: quien, title: "H0 se lee en el árbol de expansión mínima")[
   #grid(
-    columns: (1.25fr, 1fr),
-    gutter: 1em,
-    [
-      - Grafo completo sobre $X$ con pesos = distancia euclídea; su MST tiene $n - 1$ aristas.
-      - Una componente muere cuando una arista une dos componentes separadas, y eso ocurre exactamente
-        en las aristas del MST:
-      $ {d_1, ..., d_(n-1)} = {d(x_i, x_j) : (i, j) in E_"MST"} $
-      - Para comparar escalas entre redes, normalizamos por la distancia media:
-      $ tilde(d)(x_i, x_j) = d(x_i, x_j) / (1 / (n(n-1)) sum_(a != b) d(x_a, x_b)) $
-    ],
-    align(center + horizon)[
-      #nube-mst(escala: 1.05, etiquetas: true)
-      #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo: aristas cortas dentro de cada grupo; las discontinuas son las fusiones entre grupos.]
-    ],
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    align: center + horizon,
+    mst-ordenado(escala: 1.45), barras-h0(escala: 1.5),
+    text(size: .75em)[*Kruskal*: recorre las aristas de más corta a más larga y añade cada una si une dos componentes distintas.],
+    text(size: .75em)[*Código de barras de $H_0$*: la arista $k$ mata una componente en $r = d_k$. Queda una barra infinita.],
   )
+  #v(.3em)
+  $ {d_1, ..., d_(n-1)} = {d(x_i, x_j) : (i, j) in E_"MST"} $
+  #v(1fr)
+  #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo con 12 puntos: las aristas 1–9 unen puntos de un mismo grupo; la 10 y la 11 (discontinuas, barras rojas) fusionan grupos. Para comparar redes, normalizamos las distancias por la distancia media entre pares.]
 ]
 
 #diapo(id: "ahumada-07-pi", owner: quien, title: "Imágenes de persistencia")[

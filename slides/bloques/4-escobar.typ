@@ -1,51 +1,57 @@
 #import "../lib.typ": *
+#import "../diagramas/topo.typ": precision-chart
 
 #let quien = "Escobar"
 
 = Experimentos
 
-#diapo(id: "escobar-16-diseno", owner: quien, title: "Diseño experimental")[
-  - CIFAR-10 · profesor ResNet-56 (94,37 %) · estudiante ResNet-8 (≈ 0,08 M parámetros) con *pesos aleatorios*.
-  - *Cuatro entrenamientos*: Baseline (solo CE) · KD · Top (pérdida topológica) · KD+Top.
-  - *Dos pérdidas topológicas*:
-    - `h0-pi-norm`: diferencia entre imágenes de persistencia.
-    - `h0-matched`: distancias de las aristas de los MST.
-  - *Con etiquetas* (CE activa) y *sin etiquetas* (sin CE durante el entrenamiento del estudiante).
-  - Pérdida topológica en el *último par de capas*, el que mejores resultados dio; ablación con los tres pares.
-  - *45 entrenamientos*: 11 configuraciones principales + 4 de ablación, cada una con 3 semillas.
+#diapo(id: "escobar-16-diseno", owner: quien, title: "Qué comparamos: 11 configuraciones")[
+  #let si = text(fill: palette.accent, weight: "semibold")[●]
+  #let no = text(fill: palette.muted)[—]
+  #v(.4em)
+  #align(center, table(
+    columns: (auto, auto, auto),
+    inset: (x: 1.2em, y: .55em),
+    stroke: none,
+    align: (left, center, center),
+    table.hline(stroke: .6pt),
+    [], [*Con etiquetas*], [*Sin etiquetas*],
+    table.hline(stroke: .4pt),
+    [*Baseline* (solo entropía cruzada)], si, no,
+    [*KD*], si, si,
+    [*Top* · `h0-pi-norm` y `h0-matched`], [#si #si], [#si #si],
+    [*KD+Top* · `h0-pi-norm` y `h0-matched`], [#si #si], [#si #si],
+    table.hline(stroke: .6pt),
+  ))
+  #v(.6em)
+  - *Sin etiquetas*: sin entropía cruzada; el estudiante solo aprende del profesor.
+  - Ablación: KD+Top con los *tres pares de capas* en lugar del último (4 configuraciones más).
 ]
 
-#diapo(id: "escobar-17-precision", owner: quien, title: "Precisión de clasificación")[
+#diapo(id: "escobar-16b-protocolo", owner: quien, title: "Cómo lo medimos")[
+  #v(.5em)
+  - CIFAR-10 · profesor ResNet-56 (94,37 %) → estudiante ResNet-8 *desde cero*.
+  - Pérdida topológica en el *último par de capas*.
+  - 11 + 4 configuraciones × *3 semillas* = *45 entrenamientos*.
+  - Medimos: precisión en test, *cabeza de sondeo* cuando no hay etiquetas, y la estructura del MST.
+]
+
+#diapo(id: "escobar-17-grafico", owner: quien, title: "Precisión de clasificación")[
   #grid(
-    columns: (1.3fr, 1fr),
-    gutter: 1.2em,
+    columns: (2.5fr, 1fr),
+    column-gutter: 1em,
+    align: horizon,
+    precision-chart(escala: .98),
     [
-      #set text(size: .68em)
-      #table(
-        columns: (1fr, auto),
-        stroke: none,
-        align: (left, right),
-        table.hline(stroke: .6pt),
-        [*Configuración*], [*Precisión (%)*],
-        table.hline(stroke: .4pt),
-        [Baseline, con etiquetas], [85,30 ± 0,19],
-        [KD, con etiquetas], [86,10 ± 0,02],
-        [KD, sin etiquetas], [86,09 ± 0,21],
-        [Top (`h0-pi-norm`), con etiquetas], [83,19 ± 0,58],
-        [Top (`h0-matched`), con etiquetas], [84,95 ± 0,27],
-        [KD+Top (`h0-pi-norm`), con etiquetas], [85,62 ± 0,36],
-        [KD+Top (`h0-pi-norm`), sin etiquetas], [85,62 ± 0,25],
-        [KD+Top (`h0-matched`), con etiquetas], [85,85 ± 0,41],
-        [KD+Top (`h0-matched`), sin etiquetas], [85,99 ± 0,23],
-        [KD+Top (`h0-matched`), tres pares, sin etiquetas], [86,31 ± 0,26],
-        table.hline(stroke: .6pt),
-      )
-      #text(size: .85em, fill: palette.muted)[Media ± desviación típica de tres semillas.]
-    ],
-    [
+      #set text(size: .82em)
+      #text(fill: palette.accent)[●] con etiquetas \
+      #text(fill: palette.accent)[○] sin etiquetas \
+      #text(size: .85em, fill: palette.muted)[media ± desviación típica, 3 semillas]
+      #v(.8em)
       - KD mejora el Baseline en #dato[0,80] puntos, *con y sin etiquetas*.
-      - KD+Top supera al Baseline casi siempre, pero *no mejora a KD*.
-      - Tres pares: 86,31 %, diferencia con KD pequeña frente a la variabilidad entre semillas.
+      - KD+Top *no mejora a KD*.
     ],
   )
+  #v(1fr)
+  #text(size: .6em, fill: palette.muted)[Top sin etiquetas no tiene cabeza de clasificación entrenada: su precisión se mide con la cabeza de sondeo (diapositiva de Pedro). Tabla completa en el anexo.]
 ]

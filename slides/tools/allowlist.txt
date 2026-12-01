@@ -8,3 +8,7 @@
 27       # ADR 0004
 13,3     # results/scratch_grid/summary.csv Top-pi_free mst_short_same_class 0.13337
 16,6     # results/scratch_grid/summary.csv Top-pi_free nearest_centroid_acc 0.1661
+0,01     # docs/plan.md W4: barrido w_top 0.01 / 0.1 / 1.0
+0,3      # results/search_last-pair/README.md: w_top 0.3
+38       # docs/adr/0007: centroide más cercano 38 % (par 0 del profesor)
+55       # docs/adr/0007: centroide más cercano 55 % (par 1 del profesor)

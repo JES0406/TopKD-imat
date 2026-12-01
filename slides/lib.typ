@@ -31,20 +31,23 @@
   text(fill: white, size: .85em, weight: "medium", owner),
 )
 
-#let mark(id, owner, title) = context [#metadata((
+// `parte`: contenido | portada | despedida | anexo (the dashboard groups slides by it).
+#let mark(id, owner, title, parte) = context [#metadata((
     id: id,
     owner: owner,
     title: title,
+    parte: parte,
     page: here().page(),
   ))<diapo>]
 
 /// Content slide. `title` must be a string (it goes to the manifest).
-#let diapo(id: none, owner: none, title: none, ..args) = {
+/// `parte: "anexo"` moves a slide to the annex in the dashboard while keeping its id.
+#let diapo(id: none, owner: none, title: none, parte: "contenido", ..args) = {
   assert(type(id) == str and type(title) == str, message: "diapo needs str id and title")
   assert(owner in owner-colors, message: "unknown owner " + repr(owner))
   let bodies = args.pos()
   if bodies.len() == 0 { bodies = ([],) }
-  bodies.at(0) = mark(id, owner, title) + bodies.at(0)
+  bodies.at(0) = mark(id, owner, title, parte) + bodies.at(0)
   slide(
     title: title,
     config: config-store(footer: tag(owner) + h(.6em) + text(size: .8em, raw(id))),
@@ -54,13 +57,13 @@
 }
 
 /// Full-bleed slide without header/footer (title and closing variants).
-#let lienzo(id: none, owner: "Común", title: none, fill: palette.paper, body) = touying-slide-wrapper(self => {
+#let lienzo(id: none, owner: "Común", title: none, parte: "portada", fill: palette.paper, body) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(
     self,
     config-common(freeze-slide-counter: true),
     config-page(header: none, footer: none, margin: 0pt, fill: fill),
   )
-  touying-slide(self: self, mark(id, owner, title) + body)
+  touying-slide(self: self, mark(id, owner, title, parte) + body)
 })
 
 /// Question slide for the annex.
@@ -68,6 +71,7 @@
   id: id,
   owner: owner,
   title: title,
+  parte: "anexo",
   {
     set text(size: .92em)
     body

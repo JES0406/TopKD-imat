@@ -1,18 +1,17 @@
 #import "../lib.typ": *
+#import "../diagramas/topo.typ": resnets
 
 #let quien = "Mario"
 
 = Datos y modelos
 
-#diapo(id: "mario-08-datos", owner: quien, title: "Datos y modelo profesor")[
-  - *Artículo de referencia*: CIFAR-100, profesor ResNet-56 (72,34 %) y estudiante ResNet-20 desde cero:
-    69,06 % sin destilación → 71,58 % con CE + KD + pérdida topológica.
-  - *Nosotros*: *CIFAR-10*. Diez clases, mucho más manejables para diseñar visualizaciones.
-  - *Profesor*: ResNet-56 entrenada en CIFAR-10 con pesos públicos (chenyaofo/pytorch-cifar-models):
-    #dato[94,37 %] y poco pesada.
-  - Estudiantes descartados:
-    - ResNet-20 en CIFAR-10 (92,6 %): demasiado cerca del profesor.
-    - ViTs y otras: misma razón, entrenadas con otras dimensiones de imagen, o demasiado pesadas.
+#diapo(id: "mario-08-datos", owner: quien, title: "Profesor y estudiante: tres pares de capas")[
+  #v(1fr)
+  #align(center, resnets(escala: 1.45))
+  #v(1fr)
+  #align(center, text(size: .8em)[
+    CIFAR-10 · profesor #dato[94,37 %], 855.770 parámetros · estudiante desde cero, 78.042 parámetros (unas 11 veces menos)
+  ])
 ]
 
 #diapo(id: "mario-09-estudiante", owner: quien, title: "Modelo estudiante: ResNet-8 podada")[

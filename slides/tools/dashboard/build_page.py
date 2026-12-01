@@ -39,7 +39,8 @@ SECS = {
     "marcos-14-permutacion": 45,
     "marcos-15-matched": 60,
     "escobar-16-diseno": 45,
-    "escobar-17-precision": 50,
+    "escobar-16b-protocolo": 35,
+    "escobar-17-grafico": 50,
     "pedro-18-pi": 45,
     "pedro-19-clases": 50,
     "pedro-20-dimension": 40,
@@ -72,7 +73,7 @@ def main() -> None:
         for kind, src in (("thumbs", "png"), ("big", "png_big")):
             shutil.copy(BUILD / f"{src}/{page:02d}.png", OUT / f"{kind}/{version}/{sid}.png")
             files.append(f"{kind}/{version}/{sid}.png")
-        sec = section(sid)
+        sec = s.get("parte") or section(sid)
         slides.append(
             {
                 "id": sid,

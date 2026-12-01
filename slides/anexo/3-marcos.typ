@@ -90,3 +90,16 @@
   - $cal(L)_T$ solo mira el MST del profesor: si el estudiante acerca otro par hasta unirlo en su MST, no se entera;
     $cal(L)_S$ mira el MST del estudiante y lo penaliza. Un par que se aleja fuera de ambos MST no se ve.
 ]
+
+#pregunta(
+  id: "q-escobar-01-64-puntos",
+  owner: quien,
+  title: "¿Bastan 64 puntos para describir la topología de una nube en ℝ⁶⁴?",
+  fuente: [Informe §TopKD; `results/scratch_grid/README.md`; ADR 0004 del repositorio.],
+)[
+  - 64 es el tamaño de lote del artículo y el de nuestro entrenamiento; cambiarlo cambia también la topología.
+  - Cada lote da una estimación ruidosa; el entrenamiento promedia sobre muchos lotes y las métricas se miden
+    en todo el test, por lotes de 64.
+  - Medido en el profesor (ADR 0004): con lotes equilibrados de 80 el objetivo $H_0$ varía menos entre lotes
+    (−8 / −18 / −27 % en el MSE de la imagen, por par de capas). No se adoptó.
+]
