@@ -1,6 +1,6 @@
 #import "../lib.typ": *
 #import "../diagramas/nube.typ": nube-mst
-#import "../diagramas/topo.typ": diagrama-h0, imagen-h0, mst-ordenado, barras-h0
+#import "../diagramas/topo.typ": diagrama-h0, imagen-h0
 
 #let quien = "Ahumada"
 
@@ -27,11 +27,27 @@
 ]
 
 #diapo(id: "ahumada-03-nube", owner: quien, title: "Representaciones internas como nubes de puntos")[
-  Lote de $n$ imágenes $cal(B) = {x_1, ..., x_n}$ y una capa $f: cal(X) -> RR^d$:
-  $ X = {f(x_1), ..., f(x_n)} subset RR^d $
-  - Cada punto es una imagen; su posición depende de las características aprendidas.
-  - Mismas imágenes, dos redes: nube del profesor $X_T = {t_1, ..., t_n}$ y del estudiante $X_S = {s_1, ..., s_n}$.
-  - En nuestro caso: lotes de 64 imágenes, nubes en $RR^16$, $RR^32$ y $RR^64$ (una por etapa de la red).
+  #let etapa(n) = block(width: 100%, inset: .45em, radius: 4pt, fill: palette.accent-light, stroke: .8pt + palette.accent,
+    align(center, text(size: .75em)[*etapa #n*]))
+  #let nube(n, d) = align(center)[
+    #image("../figs/umap_par" + str(n) + ".png", width: 88%)
+    #v(-.4em)
+    #text(size: .72em)[par #n · $RR^#d$]
+  ]
+  #let flecha = text(size: 1.6em, fill: palette.muted)[→]
+  #grid(
+    columns: (1.25fr, auto, 1fr, auto, 1fr, auto, 1fr),
+    column-gutter: .35em,
+    row-gutter: .3em,
+    align: center + horizon,
+    image("../figs/cifar_collage.png", width: 100%), flecha, etapa(1), flecha, etapa(2), flecha, etapa(3),
+    text(size: .72em)[imágenes de CIFAR-10], [], text(size: 1.2em, fill: palette.muted)[↓], [],
+    text(size: 1.2em, fill: palette.muted)[↓], [], text(size: 1.2em, fill: palette.muted)[↓],
+    [], [], nube(1, 16), [], nube(2, 32), [], nube(3, 64),
+  )
+  #v(1fr)
+  #text(size: .85em)[Cada imagen es un punto: $X = {f(x_1), ..., f(x_n)} subset RR^d$, una nube por etapa y por red ($X_T$, $X_S$).]
+  #text(size: .6em, fill: palette.muted)[\ Nubes del profesor (ResNet-56) para 1000 imágenes de test, proyectadas a 2D con UMAP solo para dibujarlas; cada color es una clase.]
 ]
 
 #diapo(id: "ahumada-04-vr", owner: quien, title: "De la nube a su imagen de persistencia")[
@@ -64,20 +80,6 @@
   $ op("PD")_0 (X) = {d_1, d_2, ..., d_(n-1)} $
 ]
 
-#diapo(id: "ahumada-06-mst", owner: quien, title: "H0 se lee en el árbol de expansión mínima")[
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 1.5em,
-    align: center + horizon,
-    mst-ordenado(escala: 1.45), barras-h0(escala: 1.5),
-    text(size: .75em)[*Kruskal*: recorre las aristas de más corta a más larga y añade cada una si une dos componentes distintas.],
-    text(size: .75em)[*Código de barras de $H_0$*: la arista $k$ mata una componente en $r = d_k$. Queda una barra infinita.],
-  )
-  #v(.3em)
-  $ {d_1, ..., d_(n-1)} = {d(x_i, x_j) : (i, j) in E_"MST"} $
-  #v(1fr)
-  #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo con 12 puntos: las aristas 1–9 unen puntos de un mismo grupo; la 10 y la 11 (discontinuas, barras rojas) fusionan grupos. Para comparar redes, normalizamos las distancias por la distancia media entre pares.]
-]
 
 #diapo(id: "ahumada-07-pi", owner: quien, title: "Imágenes de persistencia")[
   - Un diagrama no es un vector de tamaño fijo: no se puede meter directamente en una pérdida.
