@@ -31,20 +31,16 @@
 ]
 
 // C · ¿Preguntas?
-#lienzo(id: "comun-despedida-c", owner: "Escobar", parte: "despedida", title: "Despedida C · preguntas")[
+#lienzo(id: "comun-despedida-c", owner: "Escobar", parte: "despedida", title: "Despedida C · gracias con profesor y estudiante")[
   #set align(horizon)
   #grid(
     columns: (1fr, 1fr),
     align: horizon,
     pad(left: 2.4em)[
-      #text(size: 2.4em, weight: "semibold", fill: palette.ink)[¿Preguntas?]
+      #text(size: 2.4em, weight: "semibold", fill: palette.ink)[Gracias]
       #v(.5em)
       #text(size: .8em, fill: palette.muted)[#repo]
     ],
-    align(center)[
-      #profesor-estudiante(escala: 1.05)
-      #v(.3em)
-      #text(size: .6em, fill: palette.muted)[Misma forma, distintas imágenes: lo que la imagen de persistencia no ve.]
-    ],
+    align(center, profesor-estudiante(escala: 1.05)),
   )
 ]
