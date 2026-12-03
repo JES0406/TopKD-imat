@@ -150,11 +150,11 @@
 #let precision-datos = (
   ("Baseline", (85.30, 0.19), none, false),
   ("KD", (86.10, 0.02), (86.09, 0.21), false),
-  ("Top\npi-norm", (83.19, 0.58), (21.37, 1.23), true),
-  ("Top\nmatched", (84.95, 0.27), (79.52, 0.08), true),
-  ("KD+Top\npi-norm", (85.62, 0.36), (85.62, 0.25), false),
-  ("KD+Top\nmatched", (85.85, 0.41), (85.99, 0.23), false),
-  ("KD+Top matched\ntres pares", none, (86.31, 0.26), false),
+  ("Top\nimágenes de\npersistencia", (83.19, 0.58), (21.37, 1.23), true),
+  ("Top\npérdida\npor MST", (84.95, 0.27), (79.52, 0.08), true),
+  ("KD+Top\nimágenes de\npersistencia", (85.62, 0.36), (85.62, 0.25), false),
+  ("KD+Top\npérdida\npor MST", (85.85, 0.41), (85.99, 0.23), false),
+  ("KD+Top\npérdida por MST\ntres pares", none, (86.31, 0.26), false),
 )
 
 #let precision-chart(escala: 1) = cetz.canvas(length: escala * 1cm, {

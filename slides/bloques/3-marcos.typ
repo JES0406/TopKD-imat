@@ -73,7 +73,7 @@
   #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo; los colores son las clases de cada imagen.]
 ]
 
-#diapo(id: "marcos-15-matched", owner: quien, title: "Pérdida con correspondencias: h0-matched")[
+#diapo(id: "marcos-15-matched", owner: quien, title: "Pérdida por MST: con correspondencias")[
   #set text(size: .9em)
   - Mismo lote, mismo orden ⇒ sabemos qué punto es cada imagen: \
     $tilde(d)_T (i, j) = tilde(d)(t_i, t_j)$ y $tilde(d)_S (i, j) = tilde(d)(s_i, s_j)$.
@@ -84,7 +84,7 @@
     $ cal(L)_T = 1 / (n-1) sum_((i, j) in E_"MST" (X_T)) (tilde(d)_S (i, j) - tilde(d)_T (i, j))^2 $,
     $ cal(L)_S = 1 / (n-1) sum_((i, j) in E_"MST" (X_S)) (tilde(d)_S (i, j) - tilde(d)_T (i, j))^2 $,
   )
-  $ cal(L)_"matched" = 1 / 2 (cal(L)_T + cal(L)_S) $
+  $ cal(L)_"MST" = 1 / 2 (cal(L)_T + cal(L)_S) $
   - $cal(L)_T$ no ve un par que el estudiante acerca hasta unirlo en su propio MST; $cal(L)_S$ sí lo penaliza.
     Inspirada en Moor et al. (_Topological Autoencoders_), restringida a $H_0$.
 ]

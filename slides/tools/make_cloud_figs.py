@@ -3,8 +3,8 @@
 Usage (from the repo root; downloads CIFAR-10 to <cifar_root> if missing):
   uv run --with umap-learn --with matplotlib python slides/tools/make_cloud_figs.py <cifar_root>
 
-Writes slides/figs/cifar_collage.png and slides/figs/umap_par{1,2,3}.png. The clouds are the
-Teacher's (ResNet-56) global-average-pooled stage outputs (R^16, R^32, R^64) for 1000 test
+Writes slides/figs/cifar_collage.png, slides/figs/umap_par{1,2,3}.png and the labelled
+umap_par3_etiquetas.png (closing slide). The clouds are the Teacher's (ResNet-56) global-average-pooled stage outputs (R^16, R^32, R^64) for 1000 test
 images (100 per class, seed 0), projected to 2-D with UMAP for display only.
 """
 
@@ -38,9 +38,26 @@ COLORS = [
     "#d08c1f",
     "#3f8fd0",
 ]
+# CIFAR-10 class names, in label order.
+CLASSES = [
+    "avión",
+    "automóvil",
+    "pájaro",
+    "gato",
+    "ciervo",
+    "perro",
+    "rana",
+    "caballo",
+    "barco",
+    "camión",
+]
 
 
 def main(root: str) -> None:
+    from matplotlib import font_manager
+
+    for f in (FIGS.parent / "fonts").glob("FiraSans-*.ttf"):
+        font_manager.fontManager.addfont(str(f))
     raw = datasets.CIFAR10(root, train=False, download=True)
     labels = np.array(raw.targets)
     rng = np.random.default_rng(0)
@@ -69,6 +86,20 @@ def main(root: str) -> None:
         fig.savefig(
             FIGS / f"umap_par{k}.png", transparent=True, bbox_inches="tight", pad_inches=0.02
         )
+        if k == len(clouds):
+            # Labelled copy for the closing slide: each class name next to its cluster.
+            for c, name in enumerate(CLASSES):
+                cx, cy = np.median(emb[y == c], axis=0)
+                ax.annotate(
+                    name, (cx, cy), xytext=(9, 0), textcoords="offset points", va="center",
+                    fontsize=7, fontfamily="Fira Sans", color=COLORS[c], fontweight="semibold",
+                )
+            fig.savefig(
+                FIGS / "umap_par3_etiquetas.png",
+                transparent=True,
+                bbox_inches="tight",
+                pad_inches=0.02,
+            )
         plt.close(fig)
     print("wrote", sorted(p.name for p in FIGS.glob("*") if p.stem.startswith(("umap", "cifar"))))
 

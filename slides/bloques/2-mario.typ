@@ -49,11 +49,12 @@
   )
 ]
 
-#diapo(id: "marcos-12-ripsnet", owner: quien, title: "Persistencia exacta en lugar de RipsNet")[
-  - El artículo no calcula la filtración de Vietoris–Rips: usa *RipsNet* (Surrel et al., 2022), una red que
-    predice la imagen de persistencia a partir de la nube y que se congela antes de destilar.
-  - Pero su propia Tabla 13: Gudhi calcula la imagen *exacta* de un lote de 64 en *1,07 ms*,
-    despreciable frente a un paso de entrenamiento (lo reconocen en el apéndice F.1 para $H_0$).
-  - Problema: Gudhi *no registra el gradiente*, y la pérdida tiene que ser diferenciable.
-  - Nuestra solución: calcular $H_0$ exacto *de forma diferenciable* con el MST.
+#diapo(id: "marcos-12-ripsnet", owner: quien, title: "Cómo calculamos la persistencia")[
+  #v(1fr)
+  - *El artículo:* filtración de Vietoris–Rips, con la imagen de persistencia *aproximada por RipsNet*,
+    una red que la predice a partir de la nube.
+  - En un apéndice reconocen que para $H_0$ se puede *calcular directamente*.
+  - *Nuestra solución:* ni RipsNet ni una librería de persistencia. Calculamos $H_0$ de forma exacta y
+    diferenciable con el *árbol de expansión mínima*.
+  #v(1fr)
 ]

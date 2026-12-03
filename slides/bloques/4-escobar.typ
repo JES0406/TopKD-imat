@@ -18,8 +18,8 @@
     table.hline(stroke: .4pt),
     [*Baseline* (solo entropía cruzada)], si, no,
     [*KD*], si, si,
-    [*Top* · `h0-pi-norm` y `h0-matched`], [#si #si], [#si #si],
-    [*KD+Top* · `h0-pi-norm` y `h0-matched`], [#si #si], [#si #si],
+    [*Top*: comparar imágenes de persistencia \ o pérdida por MST], [#si #si], [#si #si],
+    [*KD+Top*: con cada una de las dos], [#si #si], [#si #si],
     table.hline(stroke: .6pt),
   ))
   #v(.6em)

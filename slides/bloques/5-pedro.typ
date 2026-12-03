@@ -4,9 +4,9 @@
 
 = Análisis y conclusiones
 
-#diapo(id: "pedro-19-clases", owner: quien, title: "h0-pi-norm copia el diagrama, pero no las clases")[
-  - *Diagrama:* distancia a la imagen de persistencia del profesor: #dato[0,28] con KD → #box(dato[0,03–0,04]) con KD+Top `h0-pi-norm`.
-  - *Vecinos:* aristas cortas del MST que unen la misma clase: profesor #dato[91,8~%] · KD #dato[61,1~%] · KD+Top `h0-pi-norm` #dato[50~%].
+#diapo(id: "pedro-19-clases", owner: quien, title: "Comparar imágenes de persistencia copia el diagrama, no las clases")[
+  - *Diagrama:* distancia a la imagen de persistencia del profesor: #dato[0,28] con KD → #box(dato[0,03–0,04]) con KD+Top comparando imágenes de persistencia.
+  - *Vecinos:* aristas cortas del MST que unen la misma clase: profesor #dato[91,8~%] · KD #dato[61,1~%] · KD+Top (imágenes de persistencia) #dato[50~%].
   - Linealmente, las clases siguen siendo separables (b).
   #align(center, image("../figs/fig3_diagrama_vs_clases.png", height: 60%))
 ]
@@ -24,11 +24,12 @@
       inset: (x: 1em, y: .45em),
       table.hline(stroke: .6pt),
       [Estudiante sin entrenar], [38,1 %],
-      [Solo `h0-pi-norm`], [#dato[21,37 ± 1,23 %]],
-      [Solo `h0-matched`], [#dato[79,52 ± 0,08 %]],
+      [Solo comparar imágenes de persistencia], [#dato[21,37 ± 1,23 %]],
+      [Solo pérdida por MST], [#dato[79,52 ± 0,08 %]],
       table.hline(stroke: .6pt),
     )
   ]
-  - `h0-pi-norm` queda *por debajo de una red sin entrenar*; `h0-matched` aprende las clases *sin etiquetas*.
+  - Comparar imágenes de persistencia queda *por debajo de una red sin entrenar*; la pérdida por MST
+    aprende las clases *sin etiquetas*.
   - *Conclusión:* copiar la imagen de persistencia no basta; importa *qué imágenes van juntas*.
 ]

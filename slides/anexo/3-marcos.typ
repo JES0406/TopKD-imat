@@ -40,7 +40,7 @@
 )[
   - Usamos la persistencia *exacta*: medimos el efecto de destilar la topología sin el error de aproximación de una red auxiliar.
   - El propio artículo reconoce que la imagen exacta de un lote de 64 cuesta 1,07 ms con Gudhi.
-  - No replicamos su configuración (CIFAR-10, ResNet-8 podada, `h0-pi-norm` con nuestra normalización):
+  - No replicamos su configuración (CIFAR-10, ResNet-8 podada, comparar imágenes de persistencia con nuestra normalización):
     comparamos tendencias, no cifras.
   #a-preparar[Si RipsNet, al suavizar, pudiera actuar como regularizador que ayude en precisión.]
 ]
@@ -72,25 +72,25 @@
 #pregunta(
   id: "q-marcos-05-topologica",
   owner: quien,
-  title: "¿h0-matched sigue siendo una pérdida topológica o ya es métrica?",
+  title: "¿La pérdida por MST sigue siendo topológica o ya es métrica?",
   fuente: [Informe §Destilación topológica con correspondencias; Moor et al. (2020).],
 )[
   - Compara *distancias* entre pares concretos, pero solo en los pares que la topología selecciona: las aristas
     del MST, que definen $H_0$.
   - Es la idea de _Topological Autoencoders_ (Moor et al.) restringida a $H_0$.
-  - Diferencia con `h0-pi-norm`: no es invariante a permutaciones; sabe qué imagen es cada punto.
+  - Diferencia con comparar imágenes de persistencia: no es invariante a permutaciones; sabe qué imagen es cada punto.
   #a-preparar[Cómo presentarla: "pérdida métrica guiada por la topología" frente a "topológica" en sentido estricto.]
 ]
 
 #pregunta(
   id: "q-marcos-06-gromov",
   owner: quien,
-  title: "Si la pérdida matched es cero, ¿las dos nubes son isométricas?",
+  title: "Si la pérdida por MST es cero, ¿las dos nubes son isométricas?",
   fuente: [Informe §Destilación topológica con correspondencias.],
 )[
-  - $cal(L)_"matched" = 0$ implica que las distancias normalizadas coinciden en las aristas de *ambos* MST.
+  - $cal(L)_"MST" = 0$ implica que las distancias normalizadas coinciden en las aristas de *ambos* MST.
   - No fija las distancias fuera de esos 63 + 63 pares: no implica isometría.
-  #a-preparar[Argumento propuesto en la revisión (no está en la memoria, comprobar): si $cal(L)_"matched" = 0$,
+  #a-preparar[Argumento propuesto en la revisión (no está en la memoria, comprobar): si $cal(L)_"MST" = 0$,
     $w_S (E_S) <= w_S (E_T) = w_T (E_T) <= w_T (E_S) = w_S (E_S)$, así que $E_T$ también es MST de $X_S$ y los
     diagramas $H_0$ normalizados coinciden. Relación con Gromov–Hausdorff: no está en el temario indexado.]
 ]

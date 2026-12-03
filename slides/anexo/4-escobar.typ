@@ -1,5 +1,4 @@
 #import "../lib.typ": *
-#import "../diagramas/topo.typ": precision-chart
 
 #let quien = "Escobar"
 
@@ -11,28 +10,6 @@
   - Pérdida topológica en el *último par de capas*.
   - 11 + 4 configuraciones × *3 semillas* = *45 entrenamientos*.
   - Medimos: precisión en test, *cabeza de sondeo* cuando no hay etiquetas, y la estructura del MST.
-]
-
-#diapo(id: "escobar-17-grafico", owner: quien, parte: "anexo", title: "Precisión de clasificación")[
-  #grid(
-    columns: (2.5fr, 1fr),
-    column-gutter: 1em,
-    align: horizon,
-    precision-chart(escala: .98),
-    [
-      #set text(size: .82em)
-      #text(fill: palette.accent)[●] con etiquetas \
-      #text(fill: palette.accent)[○] sin etiquetas \
-      #text(fill: palette.accent)[◇] solo topología#super[†] \
-      #text(size: .85em, fill: palette.muted)[media ± desviación típica, 3 semillas]
-      #v(.8em)
-      - KD mejora el Baseline en #dato[0,80] puntos, *con y sin etiquetas*.
-      - KD+Top *no mejora a KD*.
-      - Solo topología: `h0-matched` #dato[79,52~%], `h0-pi-norm` #dato[21,37~%] (sin entrenar: 38,1~%).
-    ],
-  )
-  #v(1fr)
-  #text(size: .6em, fill: palette.muted)[#super[†] Sin cabeza de clasificación entrenada: precisión de la cabeza de sondeo (clasificador lineal sobre las características congeladas). En los modelos entrenados ambas medidas casi coinciden (Baseline: 85,59 frente a 85,30). Eje cortado. Tabla completa en la siguiente diapositiva.]
 ]
 
 #diapo(id: "escobar-17-precision", owner: quien, title: "Precisión de clasificación: tabla", parte: "anexo")[
@@ -51,15 +28,15 @@
         [Baseline, con etiquetas], [85,30 ± 0,19],
         [KD, con etiquetas], [86,10 ± 0,02],
         [KD, sin etiquetas], [86,09 ± 0,21],
-        [Top (`h0-pi-norm`), con etiquetas], [83,19 ± 0,58],
-        [Top (`h0-matched`), con etiquetas], [84,95 ± 0,27],
-        [Top (`h0-pi-norm`), sin etiquetas#super[†]], [21,37 ± 1,23],
-        [Top (`h0-matched`), sin etiquetas#super[†]], [79,52 ± 0,08],
-        [KD+Top (`h0-pi-norm`), con etiquetas], [85,62 ± 0,36],
-        [KD+Top (`h0-pi-norm`), sin etiquetas], [85,62 ± 0,25],
-        [KD+Top (`h0-matched`), con etiquetas], [85,85 ± 0,41],
-        [KD+Top (`h0-matched`), sin etiquetas], [85,99 ± 0,23],
-        [KD+Top (`h0-matched`), tres pares, sin etiquetas], [86,31 ± 0,26],
+        [Top (imágenes de persistencia), con etiquetas], [83,19 ± 0,58],
+        [Top (pérdida por MST), con etiquetas], [84,95 ± 0,27],
+        [Top (imágenes de persistencia), sin etiquetas#super[†]], [21,37 ± 1,23],
+        [Top (pérdida por MST), sin etiquetas#super[†]], [79,52 ± 0,08],
+        [KD+Top (imágenes de persistencia), con etiquetas], [85,62 ± 0,36],
+        [KD+Top (imágenes de persistencia), sin etiquetas], [85,62 ± 0,25],
+        [KD+Top (pérdida por MST), con etiquetas], [85,85 ± 0,41],
+        [KD+Top (pérdida por MST), sin etiquetas], [85,99 ± 0,23],
+        [KD+Top (pérdida por MST), tres pares, sin etiquetas], [86,31 ± 0,26],
         table.hline(stroke: .6pt),
       )
       #text(size: .85em, fill: palette.muted)[Media ± desviación típica de tres semillas. #super[†] Cabeza de sondeo; estudiante sin entrenar: 38,1.]
@@ -94,9 +71,9 @@
   Tres búsquedas, siempre por precisión de *validación* (nunca test):
   + *Primer barrido* (estudiante preentrenado, 30 épocas, pérdida H0 inicial): `w_top` ∈ {0,01; 0,1; 1};
     criterio: el mayor `w_top` con KD+Top ≥ KD en validación (1 no lo cumplía).
-  + *Primera pasada desde cero* (`h0-pi-norm` en los tres pares, 60 épocas, semilla 0):
+  + *Primera pasada desde cero* (comparar imágenes de persistencia en los tres pares, 60 épocas, semilla 0):
     `w_top` ∈ {3, 10, 30, 100} con `w_kd` 1 y {3, 10} con `w_kd` 2, más controles KD; después se acotó.
-  + *Segunda pasada* (solo último par): `h0-pi-norm` con `w_top` ∈ {0,3; 1; 3} y `h0-matched` con
+  + *Segunda pasada* (solo último par): comparar imágenes de persistencia con `w_top` ∈ {0,3; 1; 3} y pérdida por MST con
     `w_top` ∈ {1, 3, 10}, × `w_kd` ∈ {1, 2, 4}: 21 configuraciones.
   Resultado para la parrilla final: `w_kd` 2 y `w_top` 1 en ambas pérdidas (tres pares: `w_top` 3).
   Fijos sin buscar: temperatura 4, lote 64, lr 0,1.
@@ -113,7 +90,7 @@
     organizan por clase (centroide más cercano: 38 % y 55 %) y su persistencia $H_1$–$H_4$ no se distingue
     de la de nubes gaussianas con la misma covarianza. Con KD, el estudiante ya coincide ahí con el profesor.
   - El último par alimenta al clasificador: ahí el profesor tiene sus 10 clases como componentes.
-  - Ablación con los tres pares (KD+Top `h0-matched`, sin etiquetas): 86,31 ± 0,26, en el rango de KD.
+  - Ablación con los tres pares (KD+Top con pérdida por MST, sin etiquetas): 86,31 ± 0,26, en el rango de KD.
 ]
 
 #pregunta(

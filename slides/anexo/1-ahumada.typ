@@ -63,9 +63,9 @@
 )[
   - Temario: $p_D (x, y) = sum_i w(b_i, p_i) g_((b_i, p_i))(x, y)$, con $w$ la persistencia normalizada y un núcleo
     gaussiano de parámetro $sigma$; después se discretiza.
-  - `h0-pi-norm`: peso $w(p) = p$; $sigma$ = percentil 20 de las diferencias no nulas entre muertes del profesor;
+  - Comparar imágenes de persistencia: peso $w(p) = p$; $sigma$ = percentil 20 de las diferencias no nulas entre muertes del profesor;
     200 celdas en $[0, 2]$; se divide por un máximo calibrado en el profesor.
-  - Se pierde *qué punto es cada imagen*: la imagen es invariante a permutaciones (base de `h0-matched`).
+  - Se pierde *qué punto es cada imagen*: la imagen es invariante a permutaciones (base de la pérdida por MST).
 ]
 
 #pregunta(
@@ -88,7 +88,7 @@
   fuente: [GI Tema 4, Aprendizaje de variedades, pp. 0–5; informe §Comparación de las representaciones topológicas.],
 )[
   - Temario: los datos de $RR^n$ viven cerca de una subvariedad $M$ con $dim M = m << n$, más ruido transversal.
-  - Informe: con `h0-pi-norm` la varianza se concentra en pocas direcciones (dimensión efectiva ≈ 2,7 frente a
+  - Informe: comparando imágenes de persistencia la varianza se concentra en pocas direcciones (dimensión efectiva ≈ 2,7 frente a
     12,0 de KD): compatible con aproximar el descriptor mediante una representación de baja dimensión (semilla 0).
   #a-preparar[La dimensión efectiva es una medida lineal (PCA), no una estimación de la dimensión intrínseca de $M$.]
 ]
