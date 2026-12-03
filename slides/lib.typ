@@ -50,7 +50,6 @@
   bodies.at(0) = mark(id, owner, title, parte) + bodies.at(0)
   slide(
     title: title,
-    config: config-store(footer: tag(owner) + h(.6em) + text(size: .8em, raw(id))),
     ..args.named(),
     ..bodies,
   )

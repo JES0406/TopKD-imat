@@ -5,7 +5,8 @@
 
 #show: metropolis-theme.with(
   aspect-ratio: "16-9",
-  footer-right: context utils.slide-counter.display() + " / " + utils.last-slide-number,
+  footer-right: none,
+  config-common(new-section-slide-fn: none),
   config-info(
     title: [Topología aplicada a la destilación de conocimiento],
     author: [Javier Ahumada, Javier Escobar, Marcos Garrido, Mario Alonso y Pedro Meseguer],
@@ -32,7 +33,6 @@
 #include "bloques/3-marcos.typ"
 #include "bloques/4-escobar.typ"
 #include "bloques/5-pedro.typ"
-#include "bloques/6-escobar-cierre.typ"
 #include "bloques/99-despedidas.typ"
 #include "anexo/1-ahumada.typ"
 #include "anexo/2-mario.typ"
