@@ -22,8 +22,8 @@
     [*KD+Top*: con cada una de las dos], [#si #si], [#si #si],
     table.hline(stroke: .6pt),
   ))
-  #v(.6em)
-  - *Sin etiquetas*: sin entropía cruzada; el estudiante solo aprende del profesor.
-  - Ablación: KD+Top con los *tres pares de capas* en lugar del último (4 configuraciones más).
+  #v(1fr)
+  #text(size: 1.25em)[$ cal(L) = alpha thin cal(L)_"CE" + beta thin cal(L)_"KD" + gamma thin cal(L)_"Top" $]
+  #v(1fr)
 ]
 
