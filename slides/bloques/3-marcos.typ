@@ -1,6 +1,5 @@
 #import "../lib.typ": *
 #import "../diagramas/nube.typ": nube-mst, grupos
-#import "../diagramas/topo.typ": mst-ordenado, barras-h0
 
 #let quien = "Marcos"
 
@@ -42,30 +41,6 @@
   #v(.6em)
   $ cal(L)_"TopKD" = w_"CE" dot cal(L)_"CE" + w_"KD" dot cal(L)_"KD" + w_"top" dot cal(L)_"top" $
   - $cal(L)_"top"$ en el artículo: MSE entre las imágenes de persistencia ($H_0$) de profesor y estudiante.
-]
-
-#diapo(id: "marcos-12-ripsnet", owner: quien, title: "Persistencia exacta en lugar de RipsNet")[
-  - El artículo no calcula la filtración de Vietoris–Rips: usa *RipsNet* (Surrel et al., 2022), una red que
-    predice la imagen de persistencia a partir de la nube y que se congela antes de destilar.
-  - Pero su propia Tabla 13: Gudhi calcula la imagen *exacta* de un lote de 64 en *1,07 ms*,
-    despreciable frente a un paso de entrenamiento (lo reconocen en el apéndice F.1 para $H_0$).
-  - Problema: Gudhi *no registra el gradiente*, y la pérdida tiene que ser diferenciable.
-  - Nuestra solución: calcular $H_0$ exacto *de forma diferenciable* con el MST.
-]
-
-#diapo(id: "ahumada-06-mst", owner: "Marcos", title: "H0 se lee en el árbol de expansión mínima")[
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 1.5em,
-    align: center + horizon,
-    mst-ordenado(escala: 1.45), barras-h0(escala: 1.5),
-    text(size: .75em)[*Kruskal*: recorre las aristas de más corta a más larga y añade cada una si une dos componentes distintas.],
-    text(size: .75em)[*Código de barras de $H_0$*: la arista $k$ mata una componente en $r = d_k$. Queda una barra infinita.],
-  )
-  #v(.3em)
-  $ {d_1, ..., d_(n-1)} = {d(x_i, x_j) : (i, j) in E_"MST"} $
-  #v(1fr)
-  #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo con 12 puntos: las aristas 1–9 unen puntos de un mismo grupo; la 10 y la 11 (discontinuas, barras rojas) fusionan grupos. Para comparar redes, normalizamos las distancias por la distancia media entre pares.]
 ]
 
 #diapo(id: "marcos-13-diferenciable", owner: quien, title: "Persistencia H0 diferenciable con el MST")[

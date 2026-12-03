@@ -14,14 +14,15 @@
 ]
 
 #diapo(id: "ahumada-02-resumen", owner: quien, title: "De KD a TopKD, y qué aportamos")[
+  - *Destilación de conocimiento (KD)*: un modelo grande ya entrenado (*profesor*) ayuda a entrenar
+    uno pequeño (*estudiante*), más rápido y barato de desplegar.
   - *KD clásica* (Hinton et al., 2015): el estudiante reproduce las distribuciones de probabilidad del profesor.
   - Variantes posteriores transfieren también *cómo construye el profesor sus representaciones internas*.
   - *TopKD* (Kim et al., 2024): pérdida que compara las *imágenes de persistencia* de profesor y estudiante,
     aproximadas con *RipsNet*. Resultados positivos en CIFAR-100 e ImageNet-1K.
   #v(.4em)
-  *Nuestro trabajo*, sobre CIFAR-10:
-  + Solo homología de dimensión cero, calculada *de forma exacta* con el árbol de expansión mínima (sin red auxiliar).
-  + Una segunda pérdida que usa la *correspondencia entre puntos* (inspirada en Moor et al., 2020).
+  *Nuestro trabajo* (CIFAR-10): $H_0$ exacto y diferenciable con el árbol de expansión mínima, y una
+  pérdida que usa la *correspondencia entre puntos*.
 ]
 
 #diapo(id: "ahumada-03-nube", owner: quien, title: "Representaciones internas como nubes de puntos")[

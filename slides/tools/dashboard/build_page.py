@@ -26,7 +26,7 @@ SECS = {
     "ahumada-01-motivacion": 30,
     "ahumada-02-resumen": 45,
     "ahumada-03-nube": 35,
-    "ahumada-04-vr": 50,
+    "ahumada-04-vr": 60,
     "ahumada-05-persistencia": 45,
     "ahumada-06-mst": 60,
     "ahumada-07-pi": 45,
