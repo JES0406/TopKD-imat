@@ -1,6 +1,4 @@
 #import "../lib.typ": *
-#import "../diagramas/nube.typ": nube-mst
-#import "../diagramas/topo.typ": diagrama-h0, imagen-h0
 
 #let quien = "Ahumada"
 
@@ -52,23 +50,19 @@
 
 #diapo(id: "ahumada-04-vr", owner: quien, title: "De la nube a su imagen de persistencia")[
   #let flecha = text(size: 2em, fill: palette.muted)[→]
-  #v(.6em)
+  #let rotulo(t) = text(size: .85em, weight: "medium")[#t]
+  #v(1fr)
   #grid(
-    columns: (1fr, auto, 1fr, auto, 1fr),
+    columns: (1fr, auto, 1fr, auto, 1.15fr),
     column-gutter: .6em,
+    row-gutter: .8em,
     align: center + horizon,
-    nube-mst(escala: 1.0), flecha, diagrama-h0(escala: 1.45), flecha, imagen-h0(escala: 1.45),
-  )
-  #v(.4em)
-  #grid(
-    columns: (1fr, 1fr, 1fr),
-    column-gutter: 1.2em,
-    text(size: .78em)[*Nube de puntos.* Filtración de Vietoris–Rips: unimos los puntos a distancia $<= r$ y hacemos crecer $r$.],
-    text(size: .78em)[*Diagrama de persistencia $H_0$.* Todas las componentes nacen en $0$; cada punto es una muerte $d_i$.],
-    text(size: .78em)[*Imagen de persistencia.* Una gaussiana por muerte, ponderada por su persistencia: un vector de tamaño fijo.],
+    image("../figs/umap_par3.png", width: 92%), flecha,
+    image("../figs/pd_par3.png", width: 92%), flecha,
+    image("../figs/pi_par3.png", width: 100%),
+    rotulo[Nube de puntos], [], rotulo[Diagrama de persistencia], [], rotulo[Imagen de persistencia],
   )
   #v(1fr)
-  #text(size: .6em, fill: palette.muted)[Ejemplo ilustrativo con una nube pequeña; en rojo, las dos muertes más tardías (fusiones entre grupos).]
 ]
 
 #diapo(id: "ahumada-05-persistencia", owner: quien, title: "Homología persistente y H0")[
